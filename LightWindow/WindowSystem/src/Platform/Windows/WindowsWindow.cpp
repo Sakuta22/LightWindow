@@ -1,0 +1,116 @@
+#include "WindowsWindow.h"
+
+ws::WindowsWindow::WindowsWindow(const WindowProps& props)
+	: m_hwnd(nullptr), m_shouldClose(false) 
+{
+	m_props = props;
+	Init(props);
+}
+
+void ws::WindowsWindow::PollEvents()
+{
+	MSG msg;
+	while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
+	{
+		TranslateMessage(&msg);
+		DispatchMessage(&msg);
+	}
+}
+
+bool ws::WindowsWindow::Init(const WindowProps& props)
+{
+	HINSTANCE hInstance = GetModuleHandle(nullptr);
+
+	if (!s_isRegister) {
+		s_isRegister = RegisterWND(hInstance);
+
+		if (!s_isRegister) {
+			return false;
+		}
+	}
+
+	WNDCLASSEX wc = {};
+	wc.cbSize = sizeof(WNDCLASSEX);
+	GetClassInfoExW(GetModuleHandle(nullptr), L"LightWindow", &wc);
+
+	//DWORD style    = static_cast<std::underlying_type_t<Style  >>(m_settings.style);
+	//DWORD style = WS_OVERLAPPEDWINDOW;
+	DWORD style = static_cast<DWORD>(m_props.Style);
+	//DWORD ex_style = static_cast<std::underlying_type_t<ExStyle>>(m_settings.ex_style);
+	DWORD ex_style = 0;
+
+	RECT rect = { 0, 0, m_props.Width, m_props.Height };
+	AdjustWindowRect(&rect, style, FALSE);
+
+	m_hwnd = CreateWindowExW(
+		ex_style,
+		wc.lpszClassName,
+		//m_props.Title,
+		L"QWE",
+		style,
+		CW_USEDEFAULT, CW_USEDEFAULT,
+		rect.right - rect.left,
+		rect.bottom - rect.top,
+		nullptr, nullptr, hInstance, this
+	);
+
+	if (!m_hwnd) return false;
+	s_windowCount++;
+
+	ShowWindow(m_hwnd, SW_SHOW);
+	UpdateWindow(m_hwnd);
+
+	return true;
+}
+
+bool ws::WindowsWindow::RegisterWND(HINSTANCE& hInstance) const
+{
+	WNDCLASSEX wc = {};
+	wc.cbSize = sizeof(WNDCLASSEX);
+	wc.style = 0;
+	wc.lpfnWndProc = WindowsWindow::SetupWndProc;
+	wc.hInstance = hInstance;
+	wc.lpszClassName = L"LightWindow";
+	wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+	wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
+
+	if (!RegisterClassEx(&wc)) {
+		return false;
+	}
+
+	return true;
+}
+
+LRESULT ws::WindowsWindow::SetupWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+	if (msg == WM_NCCREATE) {
+		const CREATESTRUCTW* const pCreate = reinterpret_cast<CREATESTRUCTW*>(lParam);
+		WindowsWindow* const pWindow = static_cast<WindowsWindow*>(pCreate->lpCreateParams);
+
+		pWindow->m_hwnd = hwnd;
+		SetWindowLongPtr(hwnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(pWindow));
+		SetWindowLongPtr(hwnd, GWLP_WNDPROC,  reinterpret_cast<LONG_PTR>(WindowsWindow::RouteWndProc));
+
+		return RouteWndProc(hwnd, msg, wParam, lParam);
+	}
+
+	return DefWindowProc(hwnd, msg, wParam, lParam);
+}
+
+LRESULT ws::WindowsWindow::RouteWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+	WindowsWindow* const pWindow = reinterpret_cast<WindowsWindow*>(GetWindowLongPtr(hwnd, GWLP_USERDATA));
+
+	return pWindow->MainWndProc(msg, wParam, lParam);
+}
+
+LRESULT ws::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM lParam)
+{
+	switch (msg) {
+	case WM_DESTROY:
+		PostQuitMessage(0);
+		return 0;
+	}
+
+	return DefWindowProc(m_hwnd, msg, wParam, lParam);
+}

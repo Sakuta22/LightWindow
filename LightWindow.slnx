@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="LightWindow/LightWindow.vcxproj" Id="81bc6e84-8f96-42b7-9d5b-843a3452e7f5" />
+</Solution>
