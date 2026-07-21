@@ -19,7 +19,7 @@ namespace ws {
 
 		//virtual void* GetNativeHandle() const = 0;
 
-		//virtual void ShouldClose() const = 0;
+		virtual bool ShouldClose() const = 0;
 	};
 
 } // namespace ws

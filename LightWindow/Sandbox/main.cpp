@@ -1,10 +1,30 @@
 #include <iostream>
-#include "../WindowSystem/include/WindowProps.h"
 #include "../WindowSystem/include/Window.h"
-#include "../WindowSystem/src/Platform/Windows/WindowsWindow.h"
+#include "../Engine/include/Core/Application.h"
+#include "../Engine/include/EntryPoint.h"
 
-int main() {
-	std::unique_ptr<ws::Window> window = ws::Window::Create({.Style = ws::WindowStyle::Default});
-	while (true)
-		window->PollEvents();
+class Game : public eng::Application {
+public:
+	Game()
+		: Application({ {.Style = ws::WindowStyle::Standard } }) { }
+
+protected:
+	void OnInit() override {
+		std::cout << "INITIALIZATION!!!\n";
+	}
+
+	void OnUpdate() override {
+		std::cout << "UPDATE!!!" << ++cnt << "\n";
+	}
+
+	void OnShutdown() override {
+		std::cout << "SHUTDOWN!!!\n";
+	}
+
+private:
+	inline static int cnt = 0;
+};
+
+eng::Application* eng::ReleaseApp() {
+	return new Game;
 }

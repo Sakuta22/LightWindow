@@ -17,6 +17,11 @@ void ws::WindowsWindow::PollEvents()
 	}
 }
 
+bool ws::WindowsWindow::ShouldClose() const
+{
+	return m_shouldClose;
+}
+
 bool ws::WindowsWindow::Init(const WindowProps& props)
 {
 	HINSTANCE hInstance = GetModuleHandle(nullptr);
@@ -108,6 +113,7 @@ LRESULT ws::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM lParam)
 {
 	switch (msg) {
 	case WM_DESTROY:
+		m_shouldClose = true;
 		PostQuitMessage(0);
 		return 0;
 	}

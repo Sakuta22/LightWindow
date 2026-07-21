@@ -2,15 +2,9 @@
 #include <Windows.h>
 #include <string>
 #include <cstdint>
+#include "WindowPropsEnum.h"
 
 namespace ws {
-
-	enum class WindowStyle : uint32_t {
-		Default = 0,
-		Unframed = WS_POPUP | WS_BORDER,
-		Minimalist = WS_OVERLAPPED | WS_SYSMENU,
-		Standart = WS_OVERLAPPEDWINDOW
-	};
 
 	struct WindowProps {
 		std::string Title  = "App";
@@ -27,6 +21,8 @@ namespace ws {
 			this->Width  = other.Width;
 			this->Height = other.Height;
 			this->Style  = other.Style;
+
+			return *this;
 		}
 	};
 

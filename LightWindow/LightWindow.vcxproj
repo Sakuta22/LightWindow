@@ -139,13 +139,19 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Engine\src\Core\Application.cpp" />
     <ClCompile Include="Sandbox\main.cpp" />
     <ClCompile Include="WindowSystem\src\Platform\Windows\WindowsWindow.cpp" />
     <ClCompile Include="WindowSystem\src\Window.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Engine\include\ApplicationProps.h" />
+    <ClInclude Include="Engine\include\Core\ApplicationProps.h" />
+    <ClInclude Include="Engine\include\EntryPoint.h" />
+    <ClInclude Include="Engine\src\Core\Application.h" />
     <ClInclude Include="WindowSystem\include\Window.h" />
     <ClInclude Include="WindowSystem\include\WindowProps.h" />
+    <ClInclude Include="WindowSystem\include\WindowPropsEnum.h" />
     <ClInclude Include="WindowSystem\src\Platform\Windows\WindowsWindow.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -20,7 +20,7 @@ namespace ws {
 
 		//void* GetNativeHandle() const override;
 
-		//void ShouldClose() const override;
+		bool ShouldClose() const override;
 
 	private:
 		bool Init(const WindowProps& props);
