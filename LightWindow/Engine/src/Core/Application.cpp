@@ -27,18 +27,3 @@ eng::Application& eng::Application::Get()
 {
 	return *s_instance;
 }
-
-void eng::Application::OnInit()
-{
-	return;
-}
-
-void eng::Application::OnUpdate()
-{
-	return;
-}
-
-void eng::Application::OnShutdown()
-{
-	return;
-}

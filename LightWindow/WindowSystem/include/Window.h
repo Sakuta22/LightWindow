@@ -12,8 +12,13 @@ namespace ws {
 
 		virtual void PollEvents() = 0;
 
-		//virtual int32_t GetWidth()  const = 0;
-		//virtual int32_t GetHeight() const = 0;
+		virtual void GetWindowRect(int &width, int &height) const = 0;
+		virtual int  GetWindowWidth()  const = 0;
+		virtual int  GetWindowHeight() const = 0;
+
+		virtual void GetClientRect(int& width, int& height) const = 0;
+		virtual int  GetClientWidth()  const = 0;
+		virtual int  GetClientHeight() const = 0;
 
 		//virtual void SetTitle(const std::string& title) = 0;
 

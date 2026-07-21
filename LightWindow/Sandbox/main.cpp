@@ -6,7 +6,14 @@
 class Game : public eng::Application {
 public:
 	Game()
-		: Application({ {.Style = ws::WindowStyle::Standard } }) { }
+		: Application(
+			{ 
+				.WinProps = 
+				{
+					.Style = ws::WindowStyle::Standard 
+				} 
+			}
+		) { }
 
 protected:
 	void OnInit() override {
@@ -14,7 +21,13 @@ protected:
 	}
 
 	void OnUpdate() override {
-		std::cout << "UPDATE!!!" << ++cnt << "\n";
+		++cnt;
+		std::cout << "UPDATE!!!\n";
+		int width, height;
+		eng::Application::Get().GetWindow().GetWindowRect(width, height);
+		std::cout << width << " " << height << "\n";
+		eng::Application::Get().GetWindow().GetClientRect(width, height);
+		std::cout << width << " " << height << "\n";
 	}
 
 	void OnShutdown() override {

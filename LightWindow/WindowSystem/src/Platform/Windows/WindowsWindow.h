@@ -13,8 +13,13 @@ namespace ws {
 
 		void PollEvents() override;
 
-		//int32_t GetWidth()  const override;
-		//int32_t GetHeight() const override;
+		void GetWindowRect(int& width, int& height) const;
+		int  GetWindowWidth()  const;
+		int  GetWindowHeight() const;
+
+		void GetClientRect(int& width, int& height) const;
+		int  GetClientWidth()  const;
+		int  GetClientHeight() const;
 
 		//void SetTitle(const std::string& title) override;
 

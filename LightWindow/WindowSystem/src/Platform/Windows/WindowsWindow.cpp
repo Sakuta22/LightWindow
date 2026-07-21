@@ -17,6 +17,62 @@ void ws::WindowsWindow::PollEvents()
 	}
 }
 
+void ws::WindowsWindow::GetWindowRect(int& width, int& height) const
+{
+	width = height = -1;
+	RECT rect;
+	if (::GetWindowRect(m_hwnd, &rect)) {
+		width  = rect.right  - rect.left;
+		height = rect.bottom - rect.top;
+	}
+}
+
+int ws::WindowsWindow::GetWindowWidth() const
+{
+	RECT rect;
+	if (::GetWindowRect(m_hwnd, &rect)) {
+		return rect.right - rect.left;
+	}
+	return -1;
+}
+
+int ws::WindowsWindow::GetWindowHeight() const
+{
+	RECT rect;
+	if (::GetWindowRect(m_hwnd, &rect)) {
+		return rect.bottom - rect.top;
+	}
+	return -1;
+}
+
+void ws::WindowsWindow::GetClientRect(int& width, int& height) const
+{
+	width = height = -1;
+	RECT rect;
+	if (::GetClientRect(m_hwnd, &rect)) {
+		width  = rect.right  - rect.left;
+		height = rect.bottom - rect.top;
+	}
+}
+
+int ws::WindowsWindow::GetClientWidth() const
+{
+	RECT rect;
+	if (::GetClientRect(m_hwnd, &rect)) {
+		return rect.right - rect.left;
+	}
+	return -1;
+}
+
+int ws::WindowsWindow::GetClientHeight() const
+{
+	RECT rect;
+	if (::GetClientRect(m_hwnd, &rect)) {
+		return rect.bottom - rect.top;
+	}
+	return -1;
+}
+
 bool ws::WindowsWindow::ShouldClose() const
 {
 	return m_shouldClose;

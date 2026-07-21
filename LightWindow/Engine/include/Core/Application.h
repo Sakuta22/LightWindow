@@ -21,9 +21,9 @@ namespace eng {
 		static Application& Get();
 	
 	protected:
-		virtual void OnInit();
-		virtual void OnUpdate();
-		virtual void OnShutdown();
+		virtual void OnInit() { };
+		virtual void OnUpdate() { };
+		virtual void OnShutdown() { };
 
 	private:
 		std::unique_ptr<ws::Window> m_window;
