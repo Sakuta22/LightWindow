@@ -20,7 +20,7 @@ namespace ws {
 		virtual int  GetClientWidth()  const = 0;
 		virtual int  GetClientHeight() const = 0;
 
-		//virtual void SetTitle(const std::string& title) = 0;
+		virtual void SetTitle(const std::string& title) = 0;
 
 		//virtual void* GetNativeHandle() const = 0;
 

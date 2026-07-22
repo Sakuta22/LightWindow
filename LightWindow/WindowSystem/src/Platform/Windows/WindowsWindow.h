@@ -21,7 +21,7 @@ namespace ws {
 		int  GetClientWidth()  const;
 		int  GetClientHeight() const;
 
-		//void SetTitle(const std::string& title) override;
+		void SetTitle(const std::string& title) override;
 
 		//void* GetNativeHandle() const override;
 

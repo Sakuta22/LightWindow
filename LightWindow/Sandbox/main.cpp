@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include "../WindowSystem/include/Window.h"
 #include "../Engine/include/Core/Application.h"
 #include "../Engine/include/EntryPoint.h"
@@ -10,6 +11,7 @@ public:
 			{ 
 				.WinProps = 
 				{
+					.Title = "WWW",
 					.Style = ws::WindowStyle::Standard 
 				} 
 			}
@@ -24,10 +26,15 @@ protected:
 		++cnt;
 		std::cout << "UPDATE!!!\n";
 		int width, height;
-		eng::Application::Get().GetWindow().GetWindowRect(width, height);
+		GetWindow().GetWindowRect(width, height);
 		std::cout << width << " " << height << "\n";
-		eng::Application::Get().GetWindow().GetClientRect(width, height);
+		GetWindow().GetClientRect(width, height);
 		std::cout << width << " " << height << "\n";
+		std::cout << cnt << "\n";
+
+		if (cnt % 100 == 0) {
+			GetWindow().SetTitle("Posos->" + std::to_string(cnt / 100));
+		}
 	}
 
 	void OnShutdown() override {

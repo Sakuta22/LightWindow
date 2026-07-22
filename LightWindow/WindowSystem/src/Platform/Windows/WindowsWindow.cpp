@@ -1,5 +1,14 @@
 #include "WindowsWindow.h"
 
+static std::wstring Utf8ToUtf16(const std::string& utf8Str)
+{
+	if (utf8Str.empty()) return std::wstring();
+	int size_needed = MultiByteToWideChar(CP_UTF8, 0, &utf8Str[0], (int)utf8Str.size(), NULL, 0);
+	std::wstring wstrTo(size_needed, 0);
+	MultiByteToWideChar(CP_UTF8, 0, &utf8Str[0], (int)utf8Str.size(), &wstrTo[0], size_needed);
+	return wstrTo;
+}
+
 ws::WindowsWindow::WindowsWindow(const WindowProps& props)
 	: m_hwnd(nullptr), m_shouldClose(false) 
 {
@@ -73,6 +82,12 @@ int ws::WindowsWindow::GetClientHeight() const
 	return -1;
 }
 
+void ws::WindowsWindow::SetTitle(const std::string& title)
+{
+	m_props.Title = title;
+	SetWindowTextW(m_hwnd, Utf8ToUtf16(m_props.Title).c_str());
+}
+
 bool ws::WindowsWindow::ShouldClose() const
 {
 	return m_shouldClose;
@@ -106,8 +121,7 @@ bool ws::WindowsWindow::Init(const WindowProps& props)
 	m_hwnd = CreateWindowExW(
 		ex_style,
 		wc.lpszClassName,
-		//m_props.Title,
-		L"QWE",
+		Utf8ToUtf16(m_props.Title).c_str(),
 		style,
 		CW_USEDEFAULT, CW_USEDEFAULT,
 		rect.right - rect.left,
