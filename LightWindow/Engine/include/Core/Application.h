@@ -1,6 +1,7 @@
 #pragma once
 #include <memory>
 #include <string>
+#include "../../../WindowSystem/include/Events/Event.h"
 #include "../../../WindowSystem/include/Window.h"
 #include "ApplicationProps.h"
 
@@ -23,6 +24,7 @@ namespace eng {
 	protected:
 		virtual void OnInit() { };
 		virtual void OnUpdate() { };
+		virtual void OnEvent(ws::Event& event) { };
 		virtual void OnShutdown() { };
 
 	private:

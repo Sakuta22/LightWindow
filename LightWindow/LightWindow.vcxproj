@@ -146,9 +146,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\include\ApplicationProps.h" />
+    <ClInclude Include="Engine\include\Core\Application.h" />
     <ClInclude Include="Engine\include\Core\ApplicationProps.h" />
     <ClInclude Include="Engine\include\EntryPoint.h" />
     <ClInclude Include="Engine\src\Core\Application.h" />
+    <ClInclude Include="WindowSystem\include\Events\Event.h" />
+    <ClInclude Include="WindowSystem\include\Events\KeyEvent.h" />
+    <ClInclude Include="WindowSystem\include\Events\MouseEvent.h" />
+    <ClInclude Include="WindowSystem\include\Events\WindowEvent.h" />
     <ClInclude Include="WindowSystem\include\Window.h" />
     <ClInclude Include="WindowSystem\include\WindowProps.h" />
     <ClInclude Include="WindowSystem\include\WindowPropsEnum.h" />

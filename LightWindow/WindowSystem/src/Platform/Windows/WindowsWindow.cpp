@@ -2,11 +2,13 @@
 
 static std::wstring Utf8ToUtf16(const std::string& utf8Str)
 {
-	if (utf8Str.empty()) return std::wstring();
+	if (utf8Str.empty()) {
+		return std::wstring();
+	}
 	int size_needed = MultiByteToWideChar(CP_UTF8, 0, &utf8Str[0], (int)utf8Str.size(), NULL, 0);
-	std::wstring wstrTo(size_needed, 0);
-	MultiByteToWideChar(CP_UTF8, 0, &utf8Str[0], (int)utf8Str.size(), &wstrTo[0], size_needed);
-	return wstrTo;
+	std::wstring wstr(size_needed, 0);
+	MultiByteToWideChar(CP_UTF8, 0, &utf8Str[0], (int)utf8Str.size(), &wstr[0], size_needed);
+	return wstr;
 }
 
 ws::WindowsWindow::WindowsWindow(const WindowProps& props)
@@ -86,6 +88,11 @@ void ws::WindowsWindow::SetTitle(const std::string& title)
 {
 	m_props.Title = title;
 	SetWindowTextW(m_hwnd, Utf8ToUtf16(m_props.Title).c_str());
+}
+
+void ws::WindowsWindow::SetEventCallback(const EventCallbackFn& callback)
+{
+	m_eventCallback = callback;
 }
 
 bool ws::WindowsWindow::ShouldClose() const
@@ -182,10 +189,26 @@ LRESULT ws::WindowsWindow::RouteWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 LRESULT ws::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM lParam)
 {
 	switch (msg) {
-	case WM_DESTROY:
+	case WM_DESTROY: {
 		m_shouldClose = true;
 		PostQuitMessage(0);
 		return 0;
+	}
+	case WM_KEYDOWN: {
+		ws::KeyPressedEvent keyPresedEvent(static_cast<int>(wParam));
+		m_eventCallback(keyPresedEvent);
+		return 0;
+	}
+	case WM_KEYUP: {
+		ws::KeyReleasedEvent keyReleasedEvent(static_cast<int>(wParam));
+		m_eventCallback(keyReleasedEvent);
+		return 0;
+	}
+	case WM_MOUSEMOVE: {
+		ws::MouseMovedEvent mouseMovedEvent((short)LOWORD(lParam), (short)HIWORD(lParam));
+		m_eventCallback(mouseMovedEvent);
+		return 0;
+	}
 	}
 
 	return DefWindowProc(m_hwnd, msg, wParam, lParam);

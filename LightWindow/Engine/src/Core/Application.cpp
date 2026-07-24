@@ -6,6 +6,7 @@ eng::Application::Application(const ApplicationProps& props)
 	s_instance = this;
 
 	m_window = ws::Window::Create(props.WinProps);
+	m_window->SetEventCallback([this](ws::Event& e) { OnEvent(e); });
 }
 
 void eng::Application::Run()

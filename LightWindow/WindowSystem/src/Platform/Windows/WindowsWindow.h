@@ -1,6 +1,9 @@
 #pragma once
 #include <Windows.h>
 #include <string>
+#include "../../../../WindowSystem/include/Events/Event.h"
+#include "../../../../WindowSystem/include/Events/KeyEvent.h"
+#include "../../../../WindowSystem/include/Events/MouseEvent.h"
 #include "../../../include/Window.h"
 #include "../../../include/WindowProps.h"
 
@@ -23,6 +26,8 @@ namespace ws {
 
 		void SetTitle(const std::string& title) override;
 
+		void SetEventCallback(const EventCallbackFn& callback) override;
+
 		//void* GetNativeHandle() const override;
 
 		bool ShouldClose() const override;
@@ -43,6 +48,8 @@ namespace ws {
 
 		inline static int  s_windowCount = 0;
 		inline static bool s_isRegister = false;
+
+		EventCallbackFn m_eventCallback;
 	};
 
 } // namespace ws

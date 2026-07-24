@@ -1,11 +1,15 @@
 #pragma once
 #include <memory>
+#include <functional>
+#include "Events/Event.h"
 #include "WindowProps.h"
 
 namespace ws {
 
 	class Window {
 	public:
+		using EventCallbackFn = std::function<void(Event&)>;
+
 		virtual ~Window() = default;
 
 		static std::unique_ptr<Window> Create(const WindowProps& props = {});
@@ -21,6 +25,8 @@ namespace ws {
 		virtual int  GetClientHeight() const = 0;
 
 		virtual void SetTitle(const std::string& title) = 0;
+
+		virtual void SetEventCallback(const EventCallbackFn& callback) = 0;
 
 		//virtual void* GetNativeHandle() const = 0;
 
