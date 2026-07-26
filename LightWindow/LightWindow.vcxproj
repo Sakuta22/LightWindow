@@ -139,24 +139,28 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Engine\src\Core\Application.cpp" />
+    <ClCompile Include="BaseApp\src\Core\Application.cpp" />
     <ClCompile Include="Sandbox\main.cpp" />
     <ClCompile Include="WindowSystem\src\Platform\Windows\WindowsWindow.cpp" />
     <ClCompile Include="WindowSystem\src\Window.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BaseApp\include\BaseApp\BaseApp.h" />
+    <ClInclude Include="BaseApp\include\BaseApp\Core\Application.h" />
+    <ClInclude Include="BaseApp\include\BaseApp\Core\ApplicationProps.h" />
+    <ClInclude Include="BaseApp\include\BaseApp\EntryPoint.h" />
     <ClInclude Include="Engine\include\ApplicationProps.h" />
-    <ClInclude Include="Engine\include\Core\Application.h" />
-    <ClInclude Include="Engine\include\Core\ApplicationProps.h" />
-    <ClInclude Include="Engine\include\EntryPoint.h" />
     <ClInclude Include="Engine\src\Core\Application.h" />
-    <ClInclude Include="WindowSystem\include\Events\Event.h" />
-    <ClInclude Include="WindowSystem\include\Events\KeyEvent.h" />
-    <ClInclude Include="WindowSystem\include\Events\MouseEvent.h" />
-    <ClInclude Include="WindowSystem\include\Events\WindowEvent.h" />
-    <ClInclude Include="WindowSystem\include\Window.h" />
-    <ClInclude Include="WindowSystem\include\WindowProps.h" />
-    <ClInclude Include="WindowSystem\include\WindowPropsEnum.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\Window.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowPropsEnum.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Events\Event.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Events\KeyEvent.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Events\MouseEvent.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Events\WindowEvent.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Input\KeyCodes.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Input\MouseCodes.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\WindowSystem.h" />
     <ClInclude Include="WindowSystem\src\Platform\Windows\WindowsWindow.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

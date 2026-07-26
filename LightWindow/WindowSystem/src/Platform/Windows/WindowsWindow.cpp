@@ -1,3 +1,6 @@
+#include "../../../../WindowSystem/include/WindowSystem/Events/Event.h"
+#include "../../../../WindowSystem/include/WindowSystem/Events/KeyEvent.h"
+#include "../../../../WindowSystem/include/WindowSystem/Events/MouseEvent.h"
 #include "WindowsWindow.h"
 
 static std::wstring Utf8ToUtf16(const std::string& utf8Str)
@@ -11,14 +14,14 @@ static std::wstring Utf8ToUtf16(const std::string& utf8Str)
 	return wstr;
 }
 
-ws::WindowsWindow::WindowsWindow(const WindowProps& props)
+WindowSystem::WindowsWindow::WindowsWindow(const WindowProps& props)
 	: m_hwnd(nullptr), m_shouldClose(false) 
 {
 	m_props = props;
 	Init(props);
 }
 
-void ws::WindowsWindow::PollEvents()
+void WindowSystem::WindowsWindow::PollEvents()
 {
 	MSG msg;
 	while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
@@ -28,7 +31,7 @@ void ws::WindowsWindow::PollEvents()
 	}
 }
 
-void ws::WindowsWindow::GetWindowRect(int& width, int& height) const
+void WindowSystem::WindowsWindow::GetWindowRect(int& width, int& height) const
 {
 	width = height = -1;
 	RECT rect;
@@ -38,7 +41,7 @@ void ws::WindowsWindow::GetWindowRect(int& width, int& height) const
 	}
 }
 
-int ws::WindowsWindow::GetWindowWidth() const
+int WindowSystem::WindowsWindow::GetWindowWidth() const
 {
 	RECT rect;
 	if (::GetWindowRect(m_hwnd, &rect)) {
@@ -47,7 +50,7 @@ int ws::WindowsWindow::GetWindowWidth() const
 	return -1;
 }
 
-int ws::WindowsWindow::GetWindowHeight() const
+int WindowSystem::WindowsWindow::GetWindowHeight() const
 {
 	RECT rect;
 	if (::GetWindowRect(m_hwnd, &rect)) {
@@ -56,7 +59,7 @@ int ws::WindowsWindow::GetWindowHeight() const
 	return -1;
 }
 
-void ws::WindowsWindow::GetClientRect(int& width, int& height) const
+void WindowSystem::WindowsWindow::GetClientRect(int& width, int& height) const
 {
 	width = height = -1;
 	RECT rect;
@@ -66,7 +69,7 @@ void ws::WindowsWindow::GetClientRect(int& width, int& height) const
 	}
 }
 
-int ws::WindowsWindow::GetClientWidth() const
+int WindowSystem::WindowsWindow::GetClientWidth() const
 {
 	RECT rect;
 	if (::GetClientRect(m_hwnd, &rect)) {
@@ -75,7 +78,7 @@ int ws::WindowsWindow::GetClientWidth() const
 	return -1;
 }
 
-int ws::WindowsWindow::GetClientHeight() const
+int WindowSystem::WindowsWindow::GetClientHeight() const
 {
 	RECT rect;
 	if (::GetClientRect(m_hwnd, &rect)) {
@@ -84,23 +87,23 @@ int ws::WindowsWindow::GetClientHeight() const
 	return -1;
 }
 
-void ws::WindowsWindow::SetTitle(const std::string& title)
+void WindowSystem::WindowsWindow::SetTitle(const std::string& title)
 {
 	m_props.Title = title;
 	SetWindowTextW(m_hwnd, Utf8ToUtf16(m_props.Title).c_str());
 }
 
-void ws::WindowsWindow::SetEventCallback(const EventCallbackFn& callback)
+void WindowSystem::WindowsWindow::SetEventCallback(const EventCallbackFn& callback)
 {
 	m_eventCallback = callback;
 }
 
-bool ws::WindowsWindow::ShouldClose() const
+bool WindowSystem::WindowsWindow::ShouldClose() const
 {
 	return m_shouldClose;
 }
 
-bool ws::WindowsWindow::Init(const WindowProps& props)
+bool WindowSystem::WindowsWindow::Init(const WindowProps& props)
 {
 	HINSTANCE hInstance = GetModuleHandle(nullptr);
 
@@ -145,7 +148,7 @@ bool ws::WindowsWindow::Init(const WindowProps& props)
 	return true;
 }
 
-bool ws::WindowsWindow::RegisterWND(HINSTANCE& hInstance) const
+bool WindowSystem::WindowsWindow::RegisterWND(HINSTANCE& hInstance) const
 {
 	WNDCLASSEX wc = {};
 	wc.cbSize = sizeof(WNDCLASSEX);
@@ -163,7 +166,7 @@ bool ws::WindowsWindow::RegisterWND(HINSTANCE& hInstance) const
 	return true;
 }
 
-LRESULT ws::WindowsWindow::SetupWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
+LRESULT WindowSystem::WindowsWindow::SetupWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
 	if (msg == WM_NCCREATE) {
 		const CREATESTRUCTW* const pCreate = reinterpret_cast<CREATESTRUCTW*>(lParam);
@@ -179,14 +182,14 @@ LRESULT ws::WindowsWindow::SetupWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 	return DefWindowProc(hwnd, msg, wParam, lParam);
 }
 
-LRESULT ws::WindowsWindow::RouteWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
+LRESULT WindowSystem::WindowsWindow::RouteWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
 	WindowsWindow* const pWindow = reinterpret_cast<WindowsWindow*>(GetWindowLongPtr(hwnd, GWLP_USERDATA));
 
 	return pWindow->MainWndProc(msg, wParam, lParam);
 }
 
-LRESULT ws::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM lParam)
+LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM lParam)
 {
 	switch (msg) {
 	case WM_DESTROY: {
@@ -195,17 +198,17 @@ LRESULT ws::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM lParam)
 		return 0;
 	}
 	case WM_KEYDOWN: {
-		ws::KeyPressedEvent keyPresedEvent(static_cast<int>(wParam));
+		WindowSystem::Event::KeyPressedEvent keyPresedEvent(static_cast<int>(wParam));
 		m_eventCallback(keyPresedEvent);
 		return 0;
 	}
 	case WM_KEYUP: {
-		ws::KeyReleasedEvent keyReleasedEvent(static_cast<int>(wParam));
+		WindowSystem::Event::KeyReleasedEvent keyReleasedEvent(static_cast<int>(wParam));
 		m_eventCallback(keyReleasedEvent);
 		return 0;
 	}
 	case WM_MOUSEMOVE: {
-		ws::MouseMovedEvent mouseMovedEvent((short)LOWORD(lParam), (short)HIWORD(lParam));
+		WindowSystem::Event::MouseMovedEvent mouseMovedEvent((short)LOWORD(lParam), (short)HIWORD(lParam));
 		m_eventCallback(mouseMovedEvent);
 		return 0;
 	}

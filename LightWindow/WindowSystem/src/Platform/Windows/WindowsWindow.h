@@ -1,55 +1,52 @@
 #pragma once
 #include <Windows.h>
 #include <string>
-#include "../../../../WindowSystem/include/Events/Event.h"
-#include "../../../../WindowSystem/include/Events/KeyEvent.h"
-#include "../../../../WindowSystem/include/Events/MouseEvent.h"
-#include "../../../include/Window.h"
-#include "../../../include/WindowProps.h"
+#include "../../../include/WindowSystem/Core/Window.h"
+#include "../../../include/WindowSystem/Core/WindowProps.h"
 
-namespace ws {
+namespace WindowSystem {
 
-	class WindowsWindow : public Window {
-	public:
-		explicit WindowsWindow(const WindowProps& props);
-		//~WindowsWindow() override;
+class WindowsWindow : public Window {
+public:
+	explicit WindowsWindow(const WindowProps& props = {});
+	//~WindowsWindow() override;
 
-		void PollEvents() override;
+	void PollEvents() override;
 
-		void GetWindowRect(int& width, int& height) const;
-		int  GetWindowWidth()  const;
-		int  GetWindowHeight() const;
+	void GetWindowRect(int& width, int& height) const;
+	int  GetWindowWidth()  const;
+	int  GetWindowHeight() const;
 
-		void GetClientRect(int& width, int& height) const;
-		int  GetClientWidth()  const;
-		int  GetClientHeight() const;
+	void GetClientRect(int& width, int& height) const;
+	int  GetClientWidth()  const;
+	int  GetClientHeight() const;
 
-		void SetTitle(const std::string& title) override;
+	void SetTitle(const std::string& title) override;
 
-		void SetEventCallback(const EventCallbackFn& callback) override;
+	void SetEventCallback(const EventCallbackFn& callback) override;
 
-		//void* GetNativeHandle() const override;
+	//void* GetNativeHandle() const override;
 
-		bool ShouldClose() const override;
+	bool ShouldClose() const override;
 
-	private:
-		bool Init(const WindowProps& props);
-		bool RegisterWND(HINSTANCE& hInstance) const;
-		//void ShutDown();
+private:
+	bool Init(const WindowProps& props);
+	bool RegisterWND(HINSTANCE& hInstance) const;
+	//void ShutDown();
 
-		static LRESULT CALLBACK SetupWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
-		static LRESULT CALLBACK RouteWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
-			   LRESULT CALLBACK MainWndProc (UINT msg, WPARAM wParam, LPARAM lParam);
+	static LRESULT CALLBACK SetupWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
+	static LRESULT CALLBACK RouteWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
+		   LRESULT CALLBACK MainWndProc (UINT msg, WPARAM wParam, LPARAM lParam);
 
-	private:
-		WindowProps m_props;
-		HWND		m_hwnd = nullptr;
-		bool		m_shouldClose = false;
+private:
+	WindowProps m_props;
+	HWND		m_hwnd = nullptr;
+	bool		m_shouldClose = false;
 
-		inline static int  s_windowCount = 0;
-		inline static bool s_isRegister = false;
+	inline static int  s_windowCount = 0;
+	inline static bool s_isRegister = false;
 
-		EventCallbackFn m_eventCallback;
-	};
+	EventCallbackFn m_eventCallback;
+};
 
-} // namespace ws
+} // ::WindowSystem

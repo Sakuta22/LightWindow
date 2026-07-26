@@ -2,7 +2,7 @@
 #include "Core/Application.h"
 
 int main() {
-	eng::Application* app = eng::ReleaseApp();
+	BaseApp::Application* app = BaseApp::ReleaseApp();
 	app->Run();
 	delete app;
 	return 0;

@@ -1,35 +1,32 @@
+#define IMPLEMENT_MAIN
+#include "../BaseApp/include/BaseApp/BaseApp.h"
 #include <iostream>
 #include <string>
 
-#include "../WindowSystem/include/Window.h"
-#include "../Engine/include/Core/Application.h"
-#include "../Engine/include/EntryPoint.h"
+namespace ws = WindowSystem;
+namespace app = BaseApp;
 
-#include "../WindowSystem/include/Events/Event.h"
-#include "../WindowSystem/include/Events/KeyEvent.h"
-#include "../WindowSystem/include/Events/MouseEvent.h"
-
-bool KeyPressedFirst(const ws::KeyPressedEvent& event) {
+bool KeyPressedFirst(const ws::Event::KeyPressedEvent& event) {
 	std::cout << "KEY_PRESED first -> " << event.GetKeyCode() << "\n";
 	return true;
 }
 
-bool KeyPressedSecond(const ws::KeyPressedEvent& event) {
+bool KeyPressedSecond(const ws::Event::KeyPressedEvent& event) {
 	std::cout << "KEY_PRESED second -> " << event.GetKeyCode() << "\n";
 	return true;
 }
 
-bool KeyReleased(const ws::KeyReleasedEvent& event) {
+bool KeyReleased(const ws::Event::KeyReleasedEvent& event) {
 	std::cout << "KEY_RELEASED -> " << event.GetKeyCode() << "\n";
 	return true;
 }
 
-bool MouseMoved(const ws::MouseMovedEvent& event) {
+bool MouseMoved(const ws::Event::MouseMovedEvent& event) {
 	std::cout << "MOUSE_MOVED TO -> " << event.GetPositionX() << " " << event.GetPositionY() << "\n";
 	return true;
 }
 
-class Game : public eng::Application {
+class Game : public app::Application {
 public:
 	Game()
 		: Application(
@@ -37,7 +34,7 @@ public:
 				.WinProps = 
 				{
 					.Title = "WWW",
-					.Style = ws::WindowStyle::Standard 
+					.Style = WindowSystem::WindowStyle::Standard 
 				} 
 			}
 		) { }
@@ -62,13 +59,13 @@ protected:
 	//	}
 	//}
 
-	void OnEvent(ws::Event& event) override {
-		ws::EventDispatcher dispatcher(event);
+	void OnEvent(ws::Event::Event& event) override {
+		ws::Event::EventDispatcher dispatcher(event);
 
-		dispatcher.Dispatch<ws::KeyPressedEvent>(KeyPressedFirst);
-		dispatcher.Dispatch<ws::KeyPressedEvent>(KeyPressedSecond);
-		dispatcher.Dispatch<ws::KeyReleasedEvent>(KeyReleased);
-		dispatcher.Dispatch<ws::MouseMovedEvent>(MouseMoved);
+		dispatcher.Dispatch<ws::Event::KeyPressedEvent>(KeyPressedFirst);
+		dispatcher.Dispatch<ws::Event::KeyPressedEvent>(KeyPressedSecond);
+		dispatcher.Dispatch<ws::Event::KeyReleasedEvent>(KeyReleased);
+		dispatcher.Dispatch<ws::Event::MouseMovedEvent>(MouseMoved);
 	}
 
 	void OnShutdown() override {
@@ -79,6 +76,6 @@ private:
 	inline static int cnt = 0;
 };
 
-eng::Application* eng::ReleaseApp() {
+app::Application* app::ReleaseApp() {
 	return new Game;
 }

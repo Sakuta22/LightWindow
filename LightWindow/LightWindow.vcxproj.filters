@@ -15,9 +15,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Engine\src\Core\Application.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
     <ClCompile Include="Sandbox\main.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
@@ -27,45 +24,60 @@
     <ClCompile Include="WindowSystem\src\Window.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="BaseApp\src\Core\Application.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\src\Core\Application.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="WindowSystem\include\Window.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="WindowSystem\include\WindowProps.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
     <ClInclude Include="WindowSystem\src\Platform\Windows\WindowsWindow.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="WindowSystem\include\WindowPropsEnum.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="Engine\include\ApplicationProps.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\include\EntryPoint.h">
+    <ClInclude Include="BaseApp\include\BaseApp\Core\Application.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\include\Core\ApplicationProps.h">
+    <ClInclude Include="BaseApp\include\BaseApp\BaseApp.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\include\Core\Application.h">
+    <ClInclude Include="BaseApp\include\BaseApp\EntryPoint.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="WindowSystem\include\Events\Event.h">
+    <ClInclude Include="WindowSystem\include\WindowSystem\Events\Event.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="WindowSystem\include\Events\KeyEvent.h">
+    <ClInclude Include="WindowSystem\include\WindowSystem\Events\KeyEvent.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="WindowSystem\include\Events\MouseEvent.h">
+    <ClInclude Include="WindowSystem\include\WindowSystem\Events\MouseEvent.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="WindowSystem\include\Events\WindowEvent.h">
+    <ClInclude Include="WindowSystem\include\WindowSystem\Events\WindowEvent.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowSystem\include\WindowSystem\Input\KeyCodes.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowSystem\include\WindowSystem\Input\MouseCodes.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowSystem\include\WindowSystem\WindowSystem.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\Window.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowPropsEnum.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="BaseApp\include\BaseApp\Core\ApplicationProps.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>
