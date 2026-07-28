@@ -1,20 +1,30 @@
 #pragma once
 
 namespace WindowSystem {
-
+	
 namespace Event {
-
+	
 // EventTypes
 enum class Type {
+	None = 0,
+
 	// KeyEvents
 	KeyPressed,
 	KeyReleased,
 	KeyTyped,
 
 	// MouseEvcents
-	MouseMoved
+	MouseMoved,
+	MouseScrolled,
+	MouseButtonPressed,
+	MouseButtonReleased,
 
 	// WindowEvents
+	WindowClose,
+	WindowResize,
+	WindowFocus,
+	WindowLostFocus,
+	WindowMoved
 };
 
 // Event

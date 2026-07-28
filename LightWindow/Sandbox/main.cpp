@@ -6,23 +6,20 @@
 namespace ws = WindowSystem;
 namespace app = BaseApp;
 
-bool KeyPressedFirst(const ws::Event::KeyPressedEvent& event) {
-	std::cout << "KEY_PRESED first -> " << event.GetKeyCode() << "\n";
+bool KeyPressed(const ws::Event::KeyPressedEvent& e) {
+	std::cout << "[" << e.GetKeyCode() << "|" << e.GetOriginalCode() << "] -> " 
+			  << ws::Input::KeypadCodeToString(e.GetKeyCode()) << "\n";
 	return true;
 }
 
-bool KeyPressedSecond(const ws::Event::KeyPressedEvent& event) {
-	std::cout << "KEY_PRESED second -> " << event.GetKeyCode() << "\n";
+bool KeyTyped(const ws::Event::KeyTypedEvent& e) {
+	std::cout << e.GetKeyCharacter() << "\n";
 	return true;
 }
 
-bool KeyReleased(const ws::Event::KeyReleasedEvent& event) {
-	std::cout << "KEY_RELEASED -> " << event.GetKeyCode() << "\n";
-	return true;
-}
-
-bool MouseMoved(const ws::Event::MouseMovedEvent& event) {
-	std::cout << "MOUSE_MOVED TO -> " << event.GetPositionX() << " " << event.GetPositionY() << "\n";
+bool MouseButtonPressed(const ws::Event::MouseButtonPressedEvent& e) {
+	std::cout << "[" << e.GetMouseCode() << "] -> "
+			  << ws::Input::MouseCodeToString(e.GetMouseCode()) << "\n";
 	return true;
 }
 
@@ -33,7 +30,7 @@ public:
 			{ 
 				.WinProps = 
 				{
-					.Title = "WWW",
+					.Title = "kakashki",
 					.Style = WindowSystem::WindowStyle::Standard 
 				} 
 			}
@@ -62,10 +59,9 @@ protected:
 	void OnEvent(ws::Event::Event& event) override {
 		ws::Event::EventDispatcher dispatcher(event);
 
-		dispatcher.Dispatch<ws::Event::KeyPressedEvent>(KeyPressedFirst);
-		dispatcher.Dispatch<ws::Event::KeyPressedEvent>(KeyPressedSecond);
-		dispatcher.Dispatch<ws::Event::KeyReleasedEvent>(KeyReleased);
-		dispatcher.Dispatch<ws::Event::MouseMovedEvent>(MouseMoved);
+		dispatcher.Dispatch<ws::Event::KeyPressedEvent>(KeyPressed);
+		dispatcher.Dispatch<ws::Event::MouseButtonPressedEvent>(MouseButtonPressed);
+		//dispatcher.Dispatch<ws::Event::KeyTypedEvent>(KT);
 	}
 
 	void OnShutdown() override {

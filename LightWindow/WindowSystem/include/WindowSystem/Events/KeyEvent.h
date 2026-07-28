@@ -1,5 +1,7 @@
 #pragma once
+#include <string>
 #include "Event.h"
+#include "../Input/KeypadCodes.h"
 
 namespace WindowSystem {
 
@@ -8,49 +10,50 @@ namespace Event {
 // EventType::KeyPressed
 class KeyPressedEvent : public Event {
 public:
-	KeyPressedEvent(int keyCode)
-		: m_keyCode(keyCode) {
-	}
+	KeyPressedEvent(Input::KeypadCode keypadCode, int originalCode)
+		: m_keypadCode(keypadCode), m_originalCode(originalCode) { }
 
 	static Type GetStaticType() { return Type::KeyPressed; }
 	Type GetType() const override { return GetStaticType(); }
 
-	int GetKeyCode() const { return m_keyCode; }
+	int GetKeyCode() const { return m_keypadCode; }
+	int GetOriginalCode() const { return m_originalCode; }
 
 private:
-	int m_keyCode;
+	Input::KeypadCode m_keypadCode;
+	int m_originalCode;
 };
 
 // EventType::KeyReleased
 class KeyReleasedEvent : public Event {
 public:
-	KeyReleasedEvent(int keyCode)
-		: m_keyCode(keyCode) {
-	}
+	KeyReleasedEvent(Input::KeypadCode keypadCode, int originalCode)
+		: m_keypadCode(keypadCode), m_originalCode(originalCode) { }
 
 	static Type GetStaticType() { return Type::KeyReleased; }
 	Type GetType() const override { return GetStaticType(); }
 
-	int GetKeyCode() const { return m_keyCode; }
+	int GetKeyCode() const { return m_keypadCode; }
+	int GetOriginalCode() const { return m_originalCode; }
 
 private:
-	int m_keyCode;
+	Input::KeypadCode m_keypadCode;
+	int m_originalCode;
 };
 
 // EventType::KeyTyped
 class KeyTypedEvent : public Event {
 public:
-	KeyTypedEvent(wchar_t keyCharacter)
-		: m_keyCharacter(keyCharacter) {
-	}
+	KeyTypedEvent(std::string keyCharacter)
+		: m_keyCharacter(keyCharacter) { }
 
 	static Type GetStaticType() { return Type::KeyTyped; }
 	Type GetType() const override { return GetStaticType(); }
 
-	wchar_t GetKeyCharacter() const { return m_keyCharacter; }
+	std::string GetKeyCharacter() const { return m_keyCharacter; }
 
 private:
-	wchar_t m_keyCharacter;
+	std::string m_keyCharacter;
 };
 
 } // ::Event

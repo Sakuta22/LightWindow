@@ -1,5 +1,6 @@
 #pragma once
 #include <Windows.h>
+#include <cstdint>
 #include <string>
 #include "../../../include/WindowSystem/Core/Window.h"
 #include "../../../include/WindowSystem/Core/WindowProps.h"
@@ -47,6 +48,9 @@ private:
 	inline static bool s_isRegister = false;
 
 	EventCallbackFn m_eventCallback;
+
+	// WM_CHAR
+	std::uint16_t m_highSurrogate = 0;
 };
 
 } // ::WindowSystem

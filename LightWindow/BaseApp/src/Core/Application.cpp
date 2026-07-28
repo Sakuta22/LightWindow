@@ -2,8 +2,17 @@
 #include "../../../WindowSystem/include/WindowSystem/Core/Window.h"
 #include "../../include/BaseApp/Core/Application.h"
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 BaseApp::Application::Application(const ApplicationProps& props)
 {
+#ifdef _WIN32
+	SetConsoleOutputCP(CP_UTF8);
+	SetConsoleCP(CP_UTF8);
+#endif
+
 	//if (s_instance != nullptr) {}
 	s_instance = this;
 

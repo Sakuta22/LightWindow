@@ -1,5 +1,6 @@
 #pragma once
 #include "Event.h"
+#include "../Input/MouseCodes.h"
 
 namespace WindowSystem {
 
@@ -15,10 +16,62 @@ public:
 	static Type GetStaticType() { return Type::MouseMoved; }
 	Type GetType() const override { return GetStaticType(); }
 
-	int GetPositionX() const { return m_x; }
-	int GetPositionY() const { return m_y; }
+	void GetPosition(int& x, int& y) const {
+		x = m_x;
+		y = m_y;
+	}
+	int GetX() const { return m_x; }
+	int GetY() const { return m_y; }
 
 private:
+	int m_x, m_y;
+};
+
+//class MouseScrolledEvent : public Event {
+//
+//};
+
+class MouseButtonPressedEvent : public Event {
+public:
+	MouseButtonPressedEvent(Input::MouseCode mouseCode, int x, int y)
+		: m_mouseCode(mouseCode), m_x(x), m_y(y) {
+	}
+
+	static Type GetStaticType() { return Type::MouseButtonPressed; }
+	Type GetType() const override { return GetStaticType(); }
+
+	Input::MouseCode GetMouseCode() const { return m_mouseCode; }
+	void GetPosition(int& x, int& y) const {
+		x = m_x;
+		y = m_y;
+	}
+	int GetX() const { return m_x; }
+	int GetY() const { return m_y; }
+
+private:
+	Input::MouseCode m_mouseCode;
+	int m_x, m_y;
+};
+
+class MouseButtonReleasedEvent : public Event {
+public:
+	MouseButtonReleasedEvent(Input::MouseCode mouseCode, int x, int y)
+		: m_mouseCode(mouseCode), m_x(x), m_y(y) {
+	}
+
+	static Type GetStaticType() { return Type::MouseButtonReleased; }
+	Type GetType() const override { return GetStaticType(); }
+
+	Input::MouseCode GetMouseCode() const { return m_mouseCode; }
+	void GetPosition(int& x, int& y) const {
+		x = m_x;
+		y = m_y;
+	}
+	int GetX() const { return m_x; }
+	int GetY() const { return m_y; }
+
+private:
+	Input::MouseCode m_mouseCode;
 	int m_x, m_y;
 };
 

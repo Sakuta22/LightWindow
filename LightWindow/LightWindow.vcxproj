@@ -143,6 +143,8 @@
     <ClCompile Include="Sandbox\main.cpp" />
     <ClCompile Include="WindowSystem\src\Platform\Windows\WindowsWindow.cpp" />
     <ClCompile Include="WindowSystem\src\Window.cpp" />
+    <ClCompile Include="WindowSystem\src\WindowSystem\Input\KeypadCodeToString.cpp" />
+    <ClCompile Include="WindowSystem\src\WindowSystem\Input\MouseCodeToString.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BaseApp\include\BaseApp\BaseApp.h" />
@@ -158,10 +160,13 @@
     <ClInclude Include="WindowSystem\include\WindowSystem\Events\KeyEvent.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Events\MouseEvent.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Events\WindowEvent.h" />
-    <ClInclude Include="WindowSystem\include\WindowSystem\Input\KeyCodes.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Input\KeypadCodes.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Input\MouseCodes.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\WindowSystem.h" />
+    <ClInclude Include="WindowSystem\src\Platform\Windows\InputTranslation\Keypad.h" />
+    <ClInclude Include="WindowSystem\src\Platform\Windows\InputTranslation\Mouse.h" />
     <ClInclude Include="WindowSystem\src\Platform\Windows\WindowsWindow.h" />
+    <ClInclude Include="WindowSystem\src\Utils\utf16_to_utf8.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

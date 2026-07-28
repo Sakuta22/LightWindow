@@ -12,5 +12,5 @@
 #include "Events/WindowEvent.h"
 
 // Input
-#include "Input/KeyCodes.h"
+#include "Input/KeypadCodes.h"
 #include "Input/MouseCodes.h"

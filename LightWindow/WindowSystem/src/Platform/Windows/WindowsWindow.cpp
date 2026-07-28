@@ -1,6 +1,11 @@
 #include "../../../../WindowSystem/include/WindowSystem/Events/Event.h"
 #include "../../../../WindowSystem/include/WindowSystem/Events/KeyEvent.h"
+#include "../../../../WindowSystem/include/WindowSystem/Input/KeypadCodes.h"
+#include "InputTranslation/Keypad.h"
 #include "../../../../WindowSystem/include/WindowSystem/Events/MouseEvent.h"
+#include "../../../../WindowSystem/include/WindowSystem/Input/MouseCodes.h"
+#include "InputTranslation/Mouse.h"
+#include "../../Utils/utf16_to_utf8.h"
 #include "WindowsWindow.h"
 
 static std::wstring Utf8ToUtf16(const std::string& utf8Str)
@@ -13,6 +18,8 @@ static std::wstring Utf8ToUtf16(const std::string& utf8Str)
 	MultiByteToWideChar(CP_UTF8, 0, &utf8Str[0], (int)utf8Str.size(), &wstr[0], size_needed);
 	return wstr;
 }
+
+// -----------------------------------------------------------------
 
 WindowSystem::WindowsWindow::WindowsWindow(const WindowProps& props)
 	: m_hwnd(nullptr), m_shouldClose(false) 
@@ -197,19 +204,80 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 		PostQuitMessage(0);
 		return 0;
 	}
-	case WM_KEYDOWN: {
-		WindowSystem::Event::KeyPressedEvent keyPresedEvent(static_cast<int>(wParam));
+	case WM_KEYDOWN: 
+	case WM_SYSKEYDOWN: {
+		WindowSystem::Input::KeypadCode keypadCode = TranslateWin32KeypadToCustom(wParam, lParam);
+		int originalKeypadCode = static_cast<int>(wParam);
+		WindowSystem::Event::KeyPressedEvent keyPresedEvent(keypadCode, originalKeypadCode);
 		m_eventCallback(keyPresedEvent);
 		return 0;
 	}
-	case WM_KEYUP: {
-		WindowSystem::Event::KeyReleasedEvent keyReleasedEvent(static_cast<int>(wParam));
-		m_eventCallback(keyReleasedEvent);
+	case WM_KEYUP: 
+	case WM_SYSKEYUP: {
+		//WindowSystem::Event::KeyReleasedEvent keyReleasedEvent(static_cast<int>(wParam));
+		//m_eventCallback(keyReleasedEvent);
 		return 0;
 	}
 	case WM_MOUSEMOVE: {
-		WindowSystem::Event::MouseMovedEvent mouseMovedEvent((short)LOWORD(lParam), (short)HIWORD(lParam));
-		m_eventCallback(mouseMovedEvent);
+		int xPos = (short)LOWORD(lParam);
+		int yPos = (short)HIWORD(lParam);
+		WindowSystem::Event::MouseMovedEvent mme(xPos, yPos);
+		m_eventCallback(mme);
+		return 0;
+	}
+	case WM_LBUTTONDOWN:
+	case WM_RBUTTONDOWN:
+	case WM_MBUTTONDOWN:
+	case WM_XBUTTONDOWN: {
+		WindowSystem::Input::MouseCode mouseCode = TranslateWin32MouseToCustom(msg, wParam);
+		int xPos = (short)LOWORD(lParam);
+		int yPos = (short)HIWORD(lParam);
+		WindowSystem::Event::MouseButtonPressedEvent mbpe(mouseCode, xPos, yPos);
+		m_eventCallback(mbpe);
+	}
+	case WM_LBUTTONUP:
+	case WM_RBUTTONUP:
+	case WM_MBUTTONUP:
+	case WM_XBUTTONUP: {
+		WindowSystem::Input::MouseCode mouseCode = TranslateWin32MouseToCustom(msg, wParam);
+		int xPos = (short)LOWORD(lParam);
+		int yPos = (short)HIWORD(lParam);
+		WindowSystem::Event::MouseButtonReleasedEvent mbre(mouseCode, xPos, yPos);
+		m_eventCallback(mbre);
+	}
+	case WM_CHAR: {
+		std::uint16_t wc = static_cast<std::uint16_t>(wParam);
+
+		if (wc >= 0xD800 && wc <= 0xDBFF) {
+			m_highSurrogate = wc;
+			return 0;
+		}
+
+		std::u16string utf16Str;
+
+		if (m_highSurrogate != 0) {
+			if (wc >= 0xDC00 && wc <= 0xDFFF) {
+				utf16Str += m_highSurrogate;
+				utf16Str += wc;
+			}
+			else {
+				utf16Str += 0xFFFD;
+			}
+			m_highSurrogate = 0;
+		}
+		else {
+			if (wc >= 0xDC00 && wc <= 0xDFFF) {
+				utf16Str += 0xFFFD;
+			}
+			else {
+				utf16Str += wc;
+			}
+		}
+
+		std::string utf8Char = Utf16ToUtf8(utf16Str);
+
+		WindowSystem::Event::KeyTypedEvent keyTypedEvent(utf8Char);
+		m_eventCallback(keyTypedEvent);
 		return 0;
 	}
 	}
