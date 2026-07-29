@@ -29,6 +29,11 @@ bool MouseButtonDC(const ws::Event::MouseButtonDoubleClickEvent& e) {
 	return true;
 }
 
+bool MouseScrolled(const ws::Event::MouseScrolledEvent& e) {
+	std::cout << "[" << e.GetXOffset() << "|" << e.GetYOffset() << "]\n";
+	return true;
+}
+
 class Game : public app::Application {
 public:
 	Game()
@@ -69,6 +74,7 @@ protected:
 		dispatcher.Dispatch<ws::Event::KeyTypedEvent>(KeyTyped);
 		dispatcher.Dispatch<ws::Event::MouseButtonPressedEvent>(MouseButtonPressed);
 		dispatcher.Dispatch<ws::Event::MouseButtonDoubleClickEvent>(MouseButtonDC);
+		dispatcher.Dispatch<ws::Event::MouseScrolledEvent>(MouseScrolled);
 	}
 
 	void OnShutdown() override {

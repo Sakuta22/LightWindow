@@ -27,9 +27,25 @@ private:
 	int m_x, m_y;
 };
 
-//class MouseScrolledEvent : public Event {
-//
-//};
+class MouseScrolledEvent : public Event {
+public:
+	MouseScrolledEvent(float xOffset, float yOffset)
+		: m_xOffset(xOffset), m_yOffset(yOffset) {
+	}
+
+	static Type GetStaticType() { return Type::MouseScrolled; }
+	Type GetType() const override { return GetStaticType(); }
+
+	void GetOffset(float& xOffset, float& yOffset) const {
+		xOffset = m_xOffset;
+		yOffset = m_yOffset;
+	}
+	float GetXOffset() const { return m_xOffset; }
+	float GetYOffset() const { return m_yOffset; }
+
+private:
+	float m_xOffset, m_yOffset;
+};
 
 class MouseButtonPressedEvent : public Event {
 public:

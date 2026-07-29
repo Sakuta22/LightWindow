@@ -36,6 +36,13 @@ void WindowSystem::WindowsWindow::PollEvents()
 		TranslateMessage(&msg);
 		DispatchMessage(&msg);
 	}
+
+	// WM_MOUSEWHEEL / WM_MOUSEHWHEEL
+	if (m_accumulatedScroll != 0.f) {
+		WindowSystem::Event::MouseScrolledEvent mse(m_accumulatedScroll.XOffset, m_accumulatedScroll.YOffset);
+		m_eventCallback(mse);
+		m_accumulatedScroll.ToZero();
+	}
 }
 
 void WindowSystem::WindowsWindow::GetWindowRect(int& width, int& height) const
@@ -223,6 +230,16 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 		int yPos = (short)HIWORD(lParam);
 		WindowSystem::Event::MouseMovedEvent mme(xPos, yPos);
 		m_eventCallback(mme);
+		return 0;
+	}
+	case WM_MOUSEWHEEL: {
+		int yDelta = (short)HIWORD(wParam);
+		m_accumulatedScroll.YOffset += static_cast<float>(yDelta) / static_cast<float>(WHEEL_DELTA);
+		return 0;
+	}
+	case WM_MOUSEHWHEEL: {
+		int xDelta = (short)HIWORD(wParam);
+		m_accumulatedScroll.XOffset += static_cast<float>(xDelta) / static_cast<float>(WHEEL_DELTA);
 		return 0;
 	}
 	case WM_LBUTTONDOWN:

@@ -6,8 +6,8 @@ const char* WindowSystem::Input::MouseCodeToString(MouseCode mouseCode)
 
 	switch (mouseCode)
 	{
-		KEY_CASE(None)
-		KEY_CASE(Unknown)
+	KEY_CASE(None)
+	KEY_CASE(Unknown)
 
 	case WindowSystem::Input::Mouse::Button0: return "Button0|Left";
 	case WindowSystem::Input::Mouse::Button1: return "Button1|Right";
@@ -16,8 +16,8 @@ const char* WindowSystem::Input::MouseCodeToString(MouseCode mouseCode)
 	case WindowSystem::Input::Mouse::Button3: return "Button3|Back";
 	case WindowSystem::Input::Mouse::Button4: return "Button4|Forward";
 		
-		KEY_CASE(Button5)
-		KEY_CASE(Button6)
+	KEY_CASE(Button5)
+	KEY_CASE(Button6)
 
 	case WindowSystem::Input::Mouse::Button7: return "Button7|Last";
 

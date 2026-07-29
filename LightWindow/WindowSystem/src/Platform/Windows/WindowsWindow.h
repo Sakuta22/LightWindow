@@ -51,6 +51,15 @@ private:
 
 	// WM_CHAR
 	std::uint16_t m_highSurrogate = 0;
+
+	// WM_MOUSEWHEEL / WM_MOUSEHWHEEL
+	struct AccumulatedScroll {
+		float XOffset = 0.f, YOffset = 0.f;
+		void ToZero() { XOffset = YOffset = 0.f; }
+		bool operator==(float offset) const { return XOffset == offset && YOffset == offset; }
+		bool operator!=(float offset) const { return !((*this) == offset); }
+	};
+	AccumulatedScroll m_accumulatedScroll;
 };
 
 } // ::WindowSystem
