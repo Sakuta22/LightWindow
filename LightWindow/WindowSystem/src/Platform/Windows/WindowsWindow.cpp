@@ -159,7 +159,7 @@ bool WindowSystem::WindowsWindow::RegisterWND(HINSTANCE& hInstance) const
 {
 	WNDCLASSEX wc = {};
 	wc.cbSize = sizeof(WNDCLASSEX);
-	wc.style = 0;
+	wc.style = CS_DBLCLKS;
 	wc.lpfnWndProc = WindowsWindow::SetupWndProc;
 	wc.hInstance = hInstance;
 	wc.lpszClassName = L"LightWindow";
@@ -234,6 +234,7 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 		int yPos = (short)HIWORD(lParam);
 		WindowSystem::Event::MouseButtonPressedEvent mbpe(mouseCode, xPos, yPos);
 		m_eventCallback(mbpe);
+		return 0;
 	}
 	case WM_LBUTTONUP:
 	case WM_RBUTTONUP:
@@ -244,9 +245,25 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 		int yPos = (short)HIWORD(lParam);
 		WindowSystem::Event::MouseButtonReleasedEvent mbre(mouseCode, xPos, yPos);
 		m_eventCallback(mbre);
+		return 0;
+	}
+	case WM_LBUTTONDBLCLK:
+	case WM_RBUTTONDBLCLK:
+	case WM_MBUTTONDBLCLK:
+	case WM_XBUTTONDBLCLK: {
+		WindowSystem::Input::MouseCode mouseCode = TranslateWin32MouseToCustom(msg, wParam);
+		int xPos = (short)LOWORD(lParam);
+		int yPos = (short)HIWORD(lParam);
+		WindowSystem::Event::MouseButtonDoubleClickEvent mbdce(mouseCode, xPos, yPos);
+		m_eventCallback(mbdce);
+		return 0;
 	}
 	case WM_CHAR: {
 		std::uint16_t wc = static_cast<std::uint16_t>(wParam);
+
+		if (wc < 32 || (wc > 126 && wc < 160)) {
+			return 0;
+		}
 
 		if (wc >= 0xD800 && wc <= 0xDBFF) {
 			m_highSurrogate = wc;

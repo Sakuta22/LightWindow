@@ -13,12 +13,18 @@ bool KeyPressed(const ws::Event::KeyPressedEvent& e) {
 }
 
 bool KeyTyped(const ws::Event::KeyTypedEvent& e) {
-	std::cout << e.GetKeyCharacter() << "\n";
+	std::cout << "[KeyTyped] -> " << e.GetKeyCharacter() << "\n";
 	return true;
 }
 
 bool MouseButtonPressed(const ws::Event::MouseButtonPressedEvent& e) {
-	std::cout << "[" << e.GetMouseCode() << "] -> "
+	std::cout << "[C |" << e.GetMouseCode() << "|{" << e.GetX() << ", " << e.GetY() << "}] -> "
+			  << ws::Input::MouseCodeToString(e.GetMouseCode()) << "\n";
+	return true;
+}
+
+bool MouseButtonDC(const ws::Event::MouseButtonDoubleClickEvent& e) {
+	std::cout << "[DC|" << e.GetMouseCode() << "|{" << e.GetX() << ", " << e.GetY() << "}] -> "
 			  << ws::Input::MouseCodeToString(e.GetMouseCode()) << "\n";
 	return true;
 }
@@ -60,8 +66,9 @@ protected:
 		ws::Event::EventDispatcher dispatcher(event);
 
 		dispatcher.Dispatch<ws::Event::KeyPressedEvent>(KeyPressed);
+		dispatcher.Dispatch<ws::Event::KeyTypedEvent>(KeyTyped);
 		dispatcher.Dispatch<ws::Event::MouseButtonPressedEvent>(MouseButtonPressed);
-		//dispatcher.Dispatch<ws::Event::KeyTypedEvent>(KT);
+		dispatcher.Dispatch<ws::Event::MouseButtonDoubleClickEvent>(MouseButtonDC);
 	}
 
 	void OnShutdown() override {

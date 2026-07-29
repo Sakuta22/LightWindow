@@ -18,6 +18,7 @@ enum class Type {
 	MouseScrolled,
 	MouseButtonPressed,
 	MouseButtonReleased,
+	MouseButtonDoubleClick,
 
 	// WindowEvents
 	WindowClose,

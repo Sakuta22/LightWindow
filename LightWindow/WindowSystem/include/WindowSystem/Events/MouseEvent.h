@@ -75,6 +75,28 @@ private:
 	int m_x, m_y;
 };
 
+class MouseButtonDoubleClickEvent : public Event {
+public:
+	MouseButtonDoubleClickEvent(Input::MouseCode mouseCode, int x, int y)
+		: m_mouseCode(mouseCode), m_x(x), m_y(y) {
+	}
+
+	static Type GetStaticType() { return Type::MouseButtonDoubleClick; }
+	Type GetType() const override { return GetStaticType(); }
+
+	Input::MouseCode GetMouseCode() const { return m_mouseCode; }
+	void GetPosition(int& x, int& y) const {
+		x = m_x;
+		y = m_y;
+	}
+	int GetX() const { return m_x; }
+	int GetY() const { return m_y; }
+
+private:
+	Input::MouseCode m_mouseCode;
+	int m_x, m_y;
+};
+
 } // ::Event
 
 } // ::WindowSystem
