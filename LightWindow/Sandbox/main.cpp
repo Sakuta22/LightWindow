@@ -34,6 +34,31 @@ bool MouseScrolled(const ws::Event::MouseScrolledEvent& e) {
 	return true;
 }
 
+bool WindowClose(const ws::Event::WindowCloseEvent& e) {
+	std::cout << "[CLOSED]\n";
+	return true;
+}
+
+bool WindowResize(const ws::Event::WindowResizeEvent& e) {
+	std::cout << "[RESIZE] " << e.GetWidth() << " " << e.GetHeight() << "\n";
+	return true;
+}
+
+bool WindowFocus(const ws::Event::WindowFocusEvent& e) {
+	std::cout << "[FOCUS]\n";
+	return true;
+}
+
+bool WindowLostFocus(const ws::Event::WindowLostFocusEvent& e) {
+	std::cout << "[LOSTFOCUS]\n";
+	return true;
+}
+
+bool WindowMoved(const ws::Event::WindowMovedEvent& e) {
+	std::cout << "[MOVED] " << e.GetX() << " " << e.GetY() << "\n";
+	return true;
+}
+
 class Game : public app::Application {
 public:
 	Game()
@@ -72,9 +97,16 @@ protected:
 
 		dispatcher.Dispatch<ws::Event::KeyPressedEvent>(KeyPressed);
 		dispatcher.Dispatch<ws::Event::KeyTypedEvent>(KeyTyped);
+
 		dispatcher.Dispatch<ws::Event::MouseButtonPressedEvent>(MouseButtonPressed);
 		dispatcher.Dispatch<ws::Event::MouseButtonDoubleClickEvent>(MouseButtonDC);
 		dispatcher.Dispatch<ws::Event::MouseScrolledEvent>(MouseScrolled);
+
+		dispatcher.Dispatch<ws::Event::WindowCloseEvent>(WindowClose);
+		dispatcher.Dispatch<ws::Event::WindowResizeEvent>(WindowResize);
+		dispatcher.Dispatch<ws::Event::WindowFocusEvent>(WindowFocus);
+		dispatcher.Dispatch<ws::Event::WindowLostFocusEvent>(WindowLostFocus);
+		dispatcher.Dispatch<ws::Event::WindowMovedEvent>(WindowMoved);
 	}
 
 	void OnShutdown() override {

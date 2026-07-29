@@ -6,7 +6,7 @@ namespace WindowSystem {
 
 namespace Event {
 
-// EventType::MouseMoved
+// Type::MouseMoved
 class MouseMovedEvent : public Event {
 public:
 	MouseMovedEvent(int x, int y)
@@ -27,6 +27,7 @@ private:
 	int m_x, m_y;
 };
 
+// Type::MouseScrolled
 class MouseScrolledEvent : public Event {
 public:
 	MouseScrolledEvent(float xOffset, float yOffset)
@@ -47,6 +48,7 @@ private:
 	float m_xOffset, m_yOffset;
 };
 
+// Type::MouseButtonPressed
 class MouseButtonPressedEvent : public Event {
 public:
 	MouseButtonPressedEvent(Input::MouseCode mouseCode, int x, int y)
@@ -69,6 +71,7 @@ private:
 	int m_x, m_y;
 };
 
+// Type::MouseButtonReleased
 class MouseButtonReleasedEvent : public Event {
 public:
 	MouseButtonReleasedEvent(Input::MouseCode mouseCode, int x, int y)
@@ -91,6 +94,7 @@ private:
 	int m_x, m_y;
 };
 
+// Type::MouseButtonDoubleClick
 class MouseButtonDoubleClickEvent : public Event {
 public:
 	MouseButtonDoubleClickEvent(Input::MouseCode mouseCode, int x, int y)

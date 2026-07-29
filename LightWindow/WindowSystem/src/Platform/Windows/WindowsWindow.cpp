@@ -5,6 +5,7 @@
 #include "../../../../WindowSystem/include/WindowSystem/Events/MouseEvent.h"
 #include "../../../../WindowSystem/include/WindowSystem/Input/MouseCodes.h"
 #include "InputTranslation/Mouse.h"
+#include "../../../../WindowSystem/include/WindowSystem/Events/WindowEvent.h"
 #include "../../Utils/utf16_to_utf8.h"
 #include "WindowsWindow.h"
 
@@ -206,9 +207,44 @@ LRESULT WindowSystem::WindowsWindow::RouteWndProc(HWND hwnd, UINT msg, WPARAM wP
 LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM lParam)
 {
 	switch (msg) {
-	case WM_DESTROY: {
-		m_shouldClose = true;
-		PostQuitMessage(0);
+	case WM_CLOSE: {
+		WindowSystem::Event::WindowCloseEvent event;
+		if (m_eventCallback) {
+			m_eventCallback(event);
+		}
+		return DefWindowProc(m_hwnd, msg, wParam, lParam);
+		//return 0;
+	}
+	case WM_SIZE: {
+		m_props.Width = LOWORD(lParam);
+		m_props.Height = HIWORD(lParam);
+		WindowSystem::Event::WindowResizeEvent event(m_props.Width, m_props.Height);
+		if (m_eventCallback) {
+			m_eventCallback(event);
+		}
+		return 0;
+	}
+	case WM_SETFOCUS: {
+		WindowSystem::Event::WindowFocusEvent event;
+		if (m_eventCallback) {
+			m_eventCallback(event);
+		}
+		return 0;
+	}
+	case WM_KILLFOCUS: {
+		WindowSystem::Event::WindowLostFocusEvent event;
+		if (m_eventCallback) {
+			m_eventCallback(event);
+		}
+		return 0;
+	}
+	case WM_MOVE: {
+		int xPos = (short)LOWORD(lParam);
+		int yPos = (short)HIWORD(lParam);
+		WindowSystem::Event::WindowMovedEvent event(xPos, yPos);
+		if (m_eventCallback) {
+			m_eventCallback(event);
+		}
 		return 0;
 	}
 	case WM_KEYDOWN: 
@@ -312,6 +348,11 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 
 		WindowSystem::Event::KeyTypedEvent keyTypedEvent(utf8Char);
 		m_eventCallback(keyTypedEvent);
+		return 0;
+	}
+	case WM_DESTROY: {
+		m_shouldClose = true;
+		PostQuitMessage(0);
 		return 0;
 	}
 	}

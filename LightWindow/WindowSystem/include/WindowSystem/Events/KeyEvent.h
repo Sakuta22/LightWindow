@@ -7,7 +7,7 @@ namespace WindowSystem {
 
 namespace Event {
 
-// EventType::KeyPressed
+// Type::KeyPressed
 class KeyPressedEvent : public Event {
 public:
 	KeyPressedEvent(Input::KeypadCode keypadCode, int originalCode)
@@ -24,7 +24,7 @@ private:
 	int m_originalCode;
 };
 
-// EventType::KeyReleased
+// Type::KeyReleased
 class KeyReleasedEvent : public Event {
 public:
 	KeyReleasedEvent(Input::KeypadCode keypadCode, int originalCode)
@@ -41,7 +41,7 @@ private:
 	int m_originalCode;
 };
 
-// EventType::KeyTyped
+// Type::KeyTyped
 class KeyTypedEvent : public Event {
 public:
 	KeyTypedEvent(std::string keyCharacter)
