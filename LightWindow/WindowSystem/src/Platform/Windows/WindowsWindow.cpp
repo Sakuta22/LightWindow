@@ -23,10 +23,17 @@ static std::wstring Utf8ToUtf16(const std::string& utf8Str)
 // -----------------------------------------------------------------
 
 WindowSystem::WindowsWindow::WindowsWindow(const WindowProps& props)
-	: m_hwnd(nullptr), m_shouldClose(false) 
+	: m_hwnd(nullptr), m_eventCallback([](WindowSystem::Event::Event&){}), m_shouldClose(false)
 {
 	m_props = props;
 	Init(props);
+}
+
+WindowSystem::WindowsWindow::~WindowsWindow()
+{
+	if (m_hwnd) {
+		DestroyWindow(m_hwnd);
+	}
 }
 
 void WindowSystem::WindowsWindow::PollEvents()
@@ -116,6 +123,11 @@ void WindowSystem::WindowsWindow::SetEventCallback(const EventCallbackFn& callba
 bool WindowSystem::WindowsWindow::ShouldClose() const
 {
 	return m_shouldClose;
+}
+
+void WindowSystem::WindowsWindow::Close()
+{
+	m_shouldClose = true;
 }
 
 bool WindowSystem::WindowsWindow::Init(const WindowProps& props)
@@ -209,63 +221,54 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 	switch (msg) {
 	case WM_CLOSE: {
 		WindowSystem::Event::WindowCloseEvent event;
-		if (m_eventCallback) {
-			m_eventCallback(event);
-		}
-		return DefWindowProc(m_hwnd, msg, wParam, lParam);
-		//return 0;
+		m_eventCallback(event);
+		return 0;
 	}
 	case WM_SIZE: {
 		m_props.Width = LOWORD(lParam);
 		m_props.Height = HIWORD(lParam);
 		WindowSystem::Event::WindowResizeEvent event(m_props.Width, m_props.Height);
-		if (m_eventCallback) {
-			m_eventCallback(event);
-		}
+		m_eventCallback(event);
 		return 0;
 	}
 	case WM_SETFOCUS: {
 		WindowSystem::Event::WindowFocusEvent event;
-		if (m_eventCallback) {
-			m_eventCallback(event);
-		}
+		m_eventCallback(event);
 		return 0;
 	}
 	case WM_KILLFOCUS: {
 		WindowSystem::Event::WindowLostFocusEvent event;
-		if (m_eventCallback) {
-			m_eventCallback(event);
-		}
+		m_eventCallback(event);
 		return 0;
 	}
 	case WM_MOVE: {
 		int xPos = (short)LOWORD(lParam);
 		int yPos = (short)HIWORD(lParam);
 		WindowSystem::Event::WindowMovedEvent event(xPos, yPos);
-		if (m_eventCallback) {
-			m_eventCallback(event);
-		}
+		m_eventCallback(event);
 		return 0;
 	}
 	case WM_KEYDOWN: 
 	case WM_SYSKEYDOWN: {
 		WindowSystem::Input::KeypadCode keypadCode = TranslateWin32KeypadToCustom(wParam, lParam);
 		int originalKeypadCode = static_cast<int>(wParam);
-		WindowSystem::Event::KeyPressedEvent keyPresedEvent(keypadCode, originalKeypadCode);
-		m_eventCallback(keyPresedEvent);
+		WindowSystem::Event::KeyPressedEvent event(keypadCode, originalKeypadCode);
+		m_eventCallback(event);
 		return 0;
 	}
 	case WM_KEYUP: 
 	case WM_SYSKEYUP: {
-		//WindowSystem::Event::KeyReleasedEvent keyReleasedEvent(static_cast<int>(wParam));
-		//m_eventCallback(keyReleasedEvent);
+		WindowSystem::Input::KeypadCode keypadCode = TranslateWin32KeypadToCustom(wParam, lParam);
+		int originalKeypadCode = static_cast<int>(wParam);
+		WindowSystem::Event::KeyReleasedEvent event(keypadCode, originalKeypadCode);
+		m_eventCallback(event);
 		return 0;
 	}
 	case WM_MOUSEMOVE: {
 		int xPos = (short)LOWORD(lParam);
 		int yPos = (short)HIWORD(lParam);
-		WindowSystem::Event::MouseMovedEvent mme(xPos, yPos);
-		m_eventCallback(mme);
+		WindowSystem::Event::MouseMovedEvent event(xPos, yPos);
+		m_eventCallback(event);
 		return 0;
 	}
 	case WM_MOUSEWHEEL: {
@@ -285,8 +288,8 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 		WindowSystem::Input::MouseCode mouseCode = TranslateWin32MouseToCustom(msg, wParam);
 		int xPos = (short)LOWORD(lParam);
 		int yPos = (short)HIWORD(lParam);
-		WindowSystem::Event::MouseButtonPressedEvent mbpe(mouseCode, xPos, yPos);
-		m_eventCallback(mbpe);
+		WindowSystem::Event::MouseButtonPressedEvent event(mouseCode, xPos, yPos);
+		m_eventCallback(event);
 		return 0;
 	}
 	case WM_LBUTTONUP:
@@ -296,8 +299,8 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 		WindowSystem::Input::MouseCode mouseCode = TranslateWin32MouseToCustom(msg, wParam);
 		int xPos = (short)LOWORD(lParam);
 		int yPos = (short)HIWORD(lParam);
-		WindowSystem::Event::MouseButtonReleasedEvent mbre(mouseCode, xPos, yPos);
-		m_eventCallback(mbre);
+		WindowSystem::Event::MouseButtonReleasedEvent event(mouseCode, xPos, yPos);
+		m_eventCallback(event);
 		return 0;
 	}
 	case WM_LBUTTONDBLCLK:
@@ -307,8 +310,8 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 		WindowSystem::Input::MouseCode mouseCode = TranslateWin32MouseToCustom(msg, wParam);
 		int xPos = (short)LOWORD(lParam);
 		int yPos = (short)HIWORD(lParam);
-		WindowSystem::Event::MouseButtonDoubleClickEvent mbdce(mouseCode, xPos, yPos);
-		m_eventCallback(mbdce);
+		WindowSystem::Event::MouseButtonDoubleClickEvent event(mouseCode, xPos, yPos);
+		m_eventCallback(event);
 		return 0;
 	}
 	case WM_CHAR: {
@@ -346,8 +349,8 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 
 		std::string utf8Char = Utf16ToUtf8(utf16Str);
 
-		WindowSystem::Event::KeyTypedEvent keyTypedEvent(utf8Char);
-		m_eventCallback(keyTypedEvent);
+		WindowSystem::Event::KeyTypedEvent event(utf8Char);
+		m_eventCallback(event);
 		return 0;
 	}
 	case WM_DESTROY: {

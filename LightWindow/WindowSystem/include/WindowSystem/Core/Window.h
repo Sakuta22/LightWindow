@@ -37,6 +37,8 @@ public:
 	//virtual void* GetNativeHandle() const = 0;
 
 	virtual bool ShouldClose() const = 0;
+
+	virtual void Close() = 0;
 };
 
 } // ::WindowSystem

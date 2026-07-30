@@ -30,6 +30,8 @@ public:
 
 	static Application& Get();
 	
+	void Close();
+
 protected:
 	virtual void OnInit() { };
 	virtual void OnUpdate() { };

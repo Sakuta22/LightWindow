@@ -22,6 +22,7 @@ BaseApp::Application::Application(const ApplicationProps& props)
 
 BaseApp::Application::~Application()
 {
+	s_instance = nullptr;
 }
 
 void BaseApp::Application::Run()
@@ -42,4 +43,9 @@ WindowSystem::Window& BaseApp::Application::GetWindow()
 BaseApp::Application& BaseApp::Application::Get()
 {
 	return *s_instance;
+}
+
+void BaseApp::Application::Close()
+{
+	m_window->Close();
 }

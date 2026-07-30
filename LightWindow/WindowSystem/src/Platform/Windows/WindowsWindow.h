@@ -10,7 +10,7 @@ namespace WindowSystem {
 class WindowsWindow : public Window {
 public:
 	explicit WindowsWindow(const WindowProps& props = {});
-	//~WindowsWindow() override;
+	~WindowsWindow() override;
 
 	void PollEvents() override;
 
@@ -29,6 +29,8 @@ public:
 	//void* GetNativeHandle() const override;
 
 	bool ShouldClose() const override;
+
+	void Close() override;
 
 private:
 	bool Init(const WindowProps& props);

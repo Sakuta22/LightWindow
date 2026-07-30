@@ -36,6 +36,7 @@ bool MouseScrolled(const ws::Event::MouseScrolledEvent& e) {
 
 bool WindowClose(const ws::Event::WindowCloseEvent& e) {
 	std::cout << "[CLOSED]\n";
+	app::Application::Get().Close();
 	return true;
 }
 
