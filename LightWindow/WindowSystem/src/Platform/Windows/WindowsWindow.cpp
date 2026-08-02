@@ -6,7 +6,7 @@
 #include "../../../../WindowSystem/include/WindowSystem/Input/MouseCodes.h"
 #include "InputTranslation/Mouse.h"
 #include "../../../../WindowSystem/include/WindowSystem/Events/WindowEvent.h"
-#include "../../Utils/utf16_to_utf8.h"
+#include "../../Utils/Utf.h"
 #include "WindowsWindow.h"
 
 static std::wstring Utf8ToUtf16(const std::string& utf8Str)

@@ -142,6 +142,7 @@
     <ClCompile Include="BaseApp\src\Core\Application.cpp" />
     <ClCompile Include="Sandbox\main.cpp" />
     <ClCompile Include="WindowSystem\src\Platform\Windows\WindowsWindow.cpp" />
+    <ClCompile Include="WindowSystem\src\Utils\Utf.cpp" />
     <ClCompile Include="WindowSystem\src\Window.cpp" />
     <ClCompile Include="WindowSystem\src\WindowSystem\Input\KeypadCodeToString.cpp" />
     <ClCompile Include="WindowSystem\src\WindowSystem\Input\MouseCodeToString.cpp" />
@@ -166,6 +167,7 @@
     <ClInclude Include="WindowSystem\src\Platform\Windows\InputTranslation\Keypad.h" />
     <ClInclude Include="WindowSystem\src\Platform\Windows\InputTranslation\Mouse.h" />
     <ClInclude Include="WindowSystem\src\Platform\Windows\WindowsWindow.h" />
+    <ClInclude Include="WindowSystem\src\Utils\Utf.h" />
     <ClInclude Include="WindowSystem\src\Utils\utf16_to_utf8.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

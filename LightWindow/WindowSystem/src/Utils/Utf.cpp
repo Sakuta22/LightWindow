@@ -1,6 +1,4 @@
-#pragma once
-#include <string>
-#include <cstdint>
+#include "Utf.h"
 
 std::string Utf16ToUtf8(const std::u16string& utf16) {
 	std::string utf8;

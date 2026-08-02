@@ -16,7 +16,7 @@ public:
 	static Type GetStaticType() { return Type::KeyPressed; }
 	Type GetType() const override { return GetStaticType(); }
 
-	int GetKeyCode() const { return m_keypadCode; }
+	Input::KeypadCode GetKeyCode() const { return m_keypadCode; }
 	int GetOriginalCode() const { return m_originalCode; }
 
 private:
@@ -33,7 +33,7 @@ public:
 	static Type GetStaticType() { return Type::KeyReleased; }
 	Type GetType() const override { return GetStaticType(); }
 
-	int GetKeyCode() const { return m_keypadCode; }
+	Input::KeypadCode GetKeyCode() const { return m_keypadCode; }
 	int GetOriginalCode() const { return m_originalCode; }
 
 private:

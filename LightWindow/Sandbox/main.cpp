@@ -7,7 +7,7 @@ namespace ws = WindowSystem;
 namespace app = BaseApp;
 
 bool KeyPressed(const ws::Event::KeyPressedEvent& e) {
-	std::cout << "[" << e.GetKeyCode() << "|" << e.GetOriginalCode() << "] -> " 
+	std::cout << "[" << +e.GetKeyCode() << "|" << e.GetOriginalCode() << "] -> " 
 			  << ws::Input::KeypadCodeToString(e.GetKeyCode()) << "\n";
 	return true;
 }
@@ -18,13 +18,13 @@ bool KeyTyped(const ws::Event::KeyTypedEvent& e) {
 }
 
 bool MouseButtonPressed(const ws::Event::MouseButtonPressedEvent& e) {
-	std::cout << "[C |" << e.GetMouseCode() << "|{" << e.GetX() << ", " << e.GetY() << "}] -> "
+	std::cout << "[C |" << +e.GetMouseCode() << "|{" << e.GetX() << ", " << e.GetY() << "}] -> "
 			  << ws::Input::MouseCodeToString(e.GetMouseCode()) << "\n";
 	return true;
 }
 
 bool MouseButtonDC(const ws::Event::MouseButtonDoubleClickEvent& e) {
-	std::cout << "[DC|" << e.GetMouseCode() << "|{" << e.GetX() << ", " << e.GetY() << "}] -> "
+	std::cout << "[DC|" << +e.GetMouseCode() << "|{" << e.GetX() << ", " << e.GetY() << "}] -> "
 			  << ws::Input::MouseCodeToString(e.GetMouseCode()) << "\n";
 	return true;
 }
