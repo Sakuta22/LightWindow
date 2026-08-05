@@ -3,7 +3,7 @@
 // Core
 #include "Core/Window.h"
 #include "Core/WindowProps.h"
-#include "Core/WindowPropsEnum.h"
+#include "Core/WindowPropsEnums.h"
 
 // Event
 #include "Events/Event.h"

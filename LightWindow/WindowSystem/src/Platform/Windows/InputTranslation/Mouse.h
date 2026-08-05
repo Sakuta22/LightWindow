@@ -2,7 +2,7 @@
 #include <Windows.h>
 #include "../../../../include/WindowSystem/Input/MouseCodes.h"
 
-WindowSystem::Input::MouseCode TranslateWin32MouseToCustom(UINT msg, WPARAM wParam)
+inline WindowSystem::Input::MouseCode TranslateWin32MouseToCustom(UINT msg, WPARAM wParam)
 {
     switch (msg)
     {

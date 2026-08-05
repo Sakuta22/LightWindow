@@ -14,13 +14,23 @@ public:
 
 	void PollEvents() override;
 
-	void GetWindowRect(int& width, int& height) const;
-	int  GetWindowWidth()  const;
-	int  GetWindowHeight() const;
+	void GetWindowRect(int& width, int& height) const override;
+	int  GetWindowWidth() const override;
+	int  GetWindowHeight() const override;
 
-	void GetClientRect(int& width, int& height) const;
-	int  GetClientWidth()  const;
-	int  GetClientHeight() const;
+	void GetClientRect(int& width, int& height) const override;
+	int  GetClientWidth() const override;
+	int  GetClientHeight() const override;
+
+	void SetWindowMode(WindowMode windowMode) override;
+	WindowMode GetWindowMode() override;
+
+	void Minimize() override;
+	void Maximize() override;
+	void Restore() override;
+
+	void Show() override;
+	void Hide() override;
 
 	void SetTitle(const std::string& title) override;
 
@@ -47,6 +57,8 @@ private:
 	bool		m_shouldClose = false;
 
 	inline static int  s_windowCount = 0;
+
+	// RegisterWND
 	inline static bool s_isRegister = false;
 
 	EventCallbackFn m_eventCallback;
@@ -62,6 +74,14 @@ private:
 		bool operator!=(float offset) const { return !((*this) == offset); }
 	};
 	AccumulatedScroll m_accumulatedScroll;
+
+	// SaveWindowState For WindowMode
+	struct SaveWindowState {
+		std::uint32_t X = 0, Y = 0;
+		std::uint32_t Width = 500, Height = 500;
+		WindowStyle Style = WindowStyle::Default;
+	};
+	SaveWindowState m_saveWindowState;
 };
 
 } // ::WindowSystem

@@ -157,6 +157,7 @@
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\Window.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowPropsEnum.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowPropsEnums.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Events\Event.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Events\KeyEvent.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Events\MouseEvent.h" />

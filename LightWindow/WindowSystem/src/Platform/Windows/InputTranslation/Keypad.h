@@ -2,7 +2,7 @@
 #include <Windows.h>
 #include "../../../../include/WindowSystem/Input/KeypadCodes.h"
 
-WindowSystem::Input::KeypadCode TranslateWin32KeypadToCustom(WPARAM wParam, LPARAM lParam)
+inline WindowSystem::Input::KeypadCode TranslateWin32KeypadToCustom(WPARAM wParam, LPARAM lParam)
 {
 	if (wParam >= 'A' && wParam <= 'Z') {
 		return static_cast<WindowSystem::Input::KeypadCode>(wParam);

@@ -6,9 +6,27 @@
 namespace ws = WindowSystem;
 namespace app = BaseApp;
 
+
 bool KeyPressed(const ws::Event::KeyPressedEvent& e) {
 	std::cout << "[" << +e.GetKeyCode() << "|" << e.GetOriginalCode() << "] -> " 
 			  << ws::Input::KeypadCodeToString(e.GetKeyCode()) << "\n";
+
+	auto& window = app::Application::Get().GetWindow();
+	if (e.GetKeyCode() == ws::Input::Keypad::Space) {
+		window.Hide();
+		Sleep(5000);
+		window.Show();
+	}
+	
+	if (e.GetKeyCode() == ws::Input::Keypad::F11) {
+		if (window.GetWindowMode() == ws::WindowMode::Windowed) {
+			window.SetWindowMode(ws::WindowMode::BorderlessFullscreen);
+		}
+		else {
+			window.SetWindowMode(ws::WindowMode::Windowed);
+		}
+	}
+
 	return true;
 }
 
@@ -20,6 +38,9 @@ bool KeyTyped(const ws::Event::KeyTypedEvent& e) {
 bool MouseButtonPressed(const ws::Event::MouseButtonPressedEvent& e) {
 	std::cout << "[C |" << +e.GetMouseCode() << "|{" << e.GetX() << ", " << e.GetY() << "}] -> "
 			  << ws::Input::MouseCodeToString(e.GetMouseCode()) << "\n";
+
+	//app::Application::Get().GetWindow().Show();
+
 	return true;
 }
 
@@ -57,6 +78,11 @@ bool WindowLostFocus(const ws::Event::WindowLostFocusEvent& e) {
 
 bool WindowMoved(const ws::Event::WindowMovedEvent& e) {
 	std::cout << "[MOVED] " << e.GetX() << " " << e.GetY() << "\n";
+	return true;
+}
+
+bool MM(const ws::Event::MouseMovedEvent& e) {
+	std::cout << "[MouseMOVED] " << e.GetX() << " " << e.GetY() << "\n";
 	return true;
 }
 
@@ -102,6 +128,7 @@ protected:
 		dispatcher.Dispatch<ws::Event::MouseButtonPressedEvent>(MouseButtonPressed);
 		dispatcher.Dispatch<ws::Event::MouseButtonDoubleClickEvent>(MouseButtonDC);
 		dispatcher.Dispatch<ws::Event::MouseScrolledEvent>(MouseScrolled);
+		dispatcher.Dispatch<ws::Event::MouseMovedEvent>(MM);
 
 		dispatcher.Dispatch<ws::Event::WindowCloseEvent>(WindowClose);
 		dispatcher.Dispatch<ws::Event::WindowResizeEvent>(WindowResize);

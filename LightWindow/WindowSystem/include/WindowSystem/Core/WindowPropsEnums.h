@@ -4,13 +4,19 @@
 
 namespace WindowSystem {
 
-enum class WindowStyle : uint32_t {
+enum class WindowStyle : std::uint32_t {
 	Standard = WS_OVERLAPPEDWINDOW,
 	Default = Standard,
 	FixedSize = WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
 	Minimalist = WS_CAPTION | WS_SYSMENU,
 	Unframed = WS_POPUP | WS_BORDER,
 	Borderless = WS_POPUP
+};
+
+enum class WindowMode : std::uint8_t {
+	Windowed = 0,
+	BorderlessFullscreen = 1,
+	ExclusiveFullscreen = 2
 };
 
 } // ::WindowSystem

@@ -30,6 +30,16 @@ public:
 	virtual int  GetClientWidth()  const = 0;
 	virtual int  GetClientHeight() const = 0;
 
+	virtual void		SetWindowMode(WindowMode windowMode) = 0;
+	virtual WindowMode	GetWindowMode() = 0;
+	
+	virtual void Minimize() = 0;
+	virtual void Maximize() = 0;
+	virtual void Restore() = 0;
+
+	virtual void Show() = 0;
+	virtual void Hide() = 0;
+
 	virtual void SetTitle(const std::string& title) = 0;
 
 	virtual void SetEventCallback(const EventCallbackFn& callback) = 0;

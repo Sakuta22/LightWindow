@@ -101,5 +101,8 @@
     <ClInclude Include="WindowSystem\src\Utils\Utf.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowPropsEnums.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

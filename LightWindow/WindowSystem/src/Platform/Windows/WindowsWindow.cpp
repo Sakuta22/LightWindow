@@ -23,7 +23,7 @@ static std::wstring Utf8ToUtf16(const std::string& utf8Str)
 // -----------------------------------------------------------------
 
 WindowSystem::WindowsWindow::WindowsWindow(const WindowProps& props)
-	: m_hwnd(nullptr), m_eventCallback([](WindowSystem::Event::Event&){}), m_shouldClose(false)
+	: m_hwnd(nullptr), m_eventCallback([](WindowSystem::Event::Event&) {}), m_shouldClose(false)
 {
 	m_props = props;
 	Init(props);
@@ -107,6 +107,90 @@ int WindowSystem::WindowsWindow::GetClientHeight() const
 		return rect.bottom - rect.top;
 	}
 	return -1;
+}
+
+void WindowSystem::WindowsWindow::SetWindowMode(WindowMode windowMode)
+{
+	if (m_props.Mode == windowMode)
+		return;
+
+	switch (windowMode) {
+	case WindowMode::Windowed: {
+		SetWindowLong(m_hwnd, GWL_STYLE, static_cast<DWORD>(m_saveWindowState.Style));
+		//SetWindowLong(m_hwnd, GWL_STYLE, WS_OVERLAPPEDWINDOW | WS_VISIBLE);
+
+		int x		= m_saveWindowState.X;
+		int y		= m_saveWindowState.Y;
+		int width	= m_saveWindowState.Width;
+		int height	= m_saveWindowState.Height;
+
+		SetWindowPos(m_hwnd, nullptr, x, y, width, height, SWP_SHOWWINDOW | SWP_FRAMECHANGED | SWP_NOZORDER | SWP_NOACTIVATE);
+
+		m_props.Mode = WindowMode::Windowed;
+		
+		break;
+	}
+	case WindowMode::BorderlessFullscreen: {
+		RECT rect;
+		::GetWindowRect(m_hwnd, &rect);
+		m_saveWindowState.X			= rect.left;
+		m_saveWindowState.Y			= rect.top;
+		m_saveWindowState.Width		= rect.right - rect.left;
+		m_saveWindowState.Height	= rect.bottom - rect.top;
+		m_saveWindowState.Style		= m_props.Style;
+
+		HMONITOR hMonitor = MonitorFromWindow(m_hwnd, MONITOR_DEFAULTTONEAREST);
+		MONITORINFO monitorInfo = { sizeof(MONITORINFO) };
+		GetMonitorInfoW(hMonitor, &monitorInfo);
+
+		SetWindowLong(m_hwnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
+
+		int x		= monitorInfo.rcMonitor.left;
+		int y		= monitorInfo.rcMonitor.top;
+		int width	= monitorInfo.rcMonitor.right - monitorInfo.rcMonitor.left;
+		int height	= monitorInfo.rcMonitor.bottom - monitorInfo.rcMonitor.top;
+
+		SetWindowPos(m_hwnd, HWND_TOP, x, y, width, height, SWP_FRAMECHANGED | SWP_NOACTIVATE);
+
+		m_props.Mode = WindowMode::BorderlessFullscreen;
+		
+		break;
+	}
+	case WindowMode::ExclusiveFullscreen: {
+
+		break;
+	}
+	}
+}
+
+WindowSystem::WindowMode WindowSystem::WindowsWindow::GetWindowMode()
+{
+	return m_props.Mode;
+}
+
+void WindowSystem::WindowsWindow::Minimize()
+{
+	ShowWindow(m_hwnd, SW_MINIMIZE);
+}
+
+void WindowSystem::WindowsWindow::Maximize()
+{
+	ShowWindow(m_hwnd, SW_MAXIMIZE);
+}
+
+void WindowSystem::WindowsWindow::Restore()
+{
+	ShowWindow(m_hwnd, SW_RESTORE);
+}
+
+void WindowSystem::WindowsWindow::Show()
+{
+	ShowWindow(m_hwnd, SW_SHOW);
+}
+
+void WindowSystem::WindowsWindow::Hide()
+{
+	ShowWindow(m_hwnd, SW_HIDE);
 }
 
 void WindowSystem::WindowsWindow::SetTitle(const std::string& title)
