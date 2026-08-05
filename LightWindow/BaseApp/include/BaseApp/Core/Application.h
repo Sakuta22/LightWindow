@@ -11,6 +11,7 @@ namespace WindowSystem {
 class Window;
 namespace Event {
 class Event;
+class WindowCloseEvent;
 } // ::Event
 } // ::WindowSystem
 
@@ -37,6 +38,10 @@ protected:
 	virtual void OnUpdate() { };
 	virtual void OnEvent(WindowSystem::Event::Event& event) { };
 	virtual void OnShutdown() { };
+
+private:
+	void OnAppEvent(WindowSystem::Event::Event& event);
+	bool OnWindowClose(const WindowSystem::Event::WindowCloseEvent& event);
 
 private:
 	std::unique_ptr<WindowSystem::Window> m_window;

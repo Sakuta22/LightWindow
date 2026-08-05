@@ -130,7 +130,7 @@ protected:
 		dispatcher.Dispatch<ws::Event::MouseScrolledEvent>(MouseScrolled);
 		dispatcher.Dispatch<ws::Event::MouseMovedEvent>(MM);
 
-		dispatcher.Dispatch<ws::Event::WindowCloseEvent>(WindowClose);
+		//dispatcher.Dispatch<ws::Event::WindowCloseEvent>(WindowClose);
 		dispatcher.Dispatch<ws::Event::WindowResizeEvent>(WindowResize);
 		dispatcher.Dispatch<ws::Event::WindowFocusEvent>(WindowFocus);
 		dispatcher.Dispatch<ws::Event::WindowLostFocusEvent>(WindowLostFocus);

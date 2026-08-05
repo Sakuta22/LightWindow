@@ -1,5 +1,6 @@
-#include "../../../WindowSystem/include/WindowSystem/Events/Event.h"
 #include "../../../WindowSystem/include/WindowSystem/Core/Window.h"
+#include "../../../WindowSystem/include/WindowSystem/Events/Event.h"
+#include "../../../WindowSystem/include/WindowSystem/Events/WindowEvent.h"
 #include "../../include/BaseApp/Core/Application.h"
 
 #ifdef _WIN32
@@ -17,7 +18,7 @@ BaseApp::Application::Application(const ApplicationProps& props)
 	s_instance = this;
 
 	m_window = WindowSystem::Window::Create(props.WinProps);
-	m_window->SetEventCallback([this](WindowSystem::Event::Event& e) { OnEvent(e); });
+	m_window->SetEventCallback([this](WindowSystem::Event::Event& e) { OnAppEvent(e); });
 }
 
 BaseApp::Application::~Application()
@@ -48,4 +49,27 @@ BaseApp::Application& BaseApp::Application::Get()
 void BaseApp::Application::Close()
 {
 	m_window->Close();
+}
+
+void BaseApp::Application::OnAppEvent(WindowSystem::Event::Event& event)
+{
+	OnEvent(event);
+
+	if (!event.IsHandled()) {
+		WindowSystem::Event::EventDispatcher dispatcher(event);
+
+		// WindowCloseEvent
+		dispatcher.Dispatch<WindowSystem::Event::WindowCloseEvent>(
+			[this](const WindowSystem::Event::WindowCloseEvent& e) {
+				return OnWindowClose(e);
+			}
+		);
+	}
+
+}
+
+bool BaseApp::Application::OnWindowClose(const WindowSystem::Event::WindowCloseEvent& event)
+{
+	Close();
+	return true;
 }

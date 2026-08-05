@@ -4,6 +4,15 @@
 
 namespace WindowSystem {
 
+enum class _WindowStyle : std::uint32_t {
+	Default,
+	Standard,
+	FixedSize,
+	Minimalist,
+	Unframed,
+	Borderless
+};
+
 enum class WindowStyle : std::uint32_t {
 	Standard = WS_OVERLAPPEDWINDOW,
 	Default = Standard,
