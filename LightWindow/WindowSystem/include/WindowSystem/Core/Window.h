@@ -1,7 +1,7 @@
 #pragma once
 #include <memory>
 #include <functional>
-#include "WindowProps.h"
+#include "WindowProps/WindowProps.h"
 
 // Forward Declaration
 namespace WindowSystem {

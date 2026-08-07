@@ -2,8 +2,9 @@
 
 // Core
 #include "Core/Window.h"
-#include "Core/WindowProps.h"
-#include "Core/WindowPropsEnums.h"
+#include "Core/WindowProps/WindowProps.h"
+#include "Core/WindowProps/Enums/WindowPropsEnums.h"
+#include "Core/WindowProps/Enums/PlatformSpecPropsEnums.h"
 
 // Event
 #include "Events/Event.h"

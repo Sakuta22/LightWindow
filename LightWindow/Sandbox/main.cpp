@@ -14,7 +14,7 @@ bool KeyPressed(const ws::Event::KeyPressedEvent& e) {
 	auto& window = app::Application::Get().GetWindow();
 	if (e.GetKeyCode() == ws::Input::Keypad::Space) {
 		window.Hide();
-		Sleep(5000);
+		//Sleep(5000);
 		window.Show();
 	}
 	
@@ -94,7 +94,7 @@ public:
 				.WinProps = 
 				{
 					.Title = "kakashki",
-					.Style = WindowSystem::WindowStyle::Standard 
+					.Style = WindowSystem::WindowStyle::Standard & ~(WindowSystem::WindowStyle::MaximizeButton)
 				} 
 			}
 		) { }

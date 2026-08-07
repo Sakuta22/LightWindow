@@ -1,5 +1,5 @@
 #pragma once
-#include "../../../../WindowSystem/include/WindowSystem/Core/WindowProps.h"
+#include "../../../../WindowSystem/include/WindowSystem/Core/WindowProps/WindowProps.h"
 
 namespace BaseApp {
 

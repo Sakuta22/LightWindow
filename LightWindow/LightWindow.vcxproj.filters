@@ -104,5 +104,20 @@
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowPropsEnums.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\WindowProps.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\WindowPropsEnums.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\Enums\WindowPropsEnums.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\Enums\BitmaskEnum.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowSystem\src\Platform\Windows\StyleTranslation\Style.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

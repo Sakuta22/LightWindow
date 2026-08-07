@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <string>
 #include "../../../include/WindowSystem/Core/Window.h"
-#include "../../../include/WindowSystem/Core/WindowProps.h"
+#include "../../../include/WindowSystem/Core/WindowProps/WindowProps.h"
 
 namespace WindowSystem {
 

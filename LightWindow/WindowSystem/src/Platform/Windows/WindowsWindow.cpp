@@ -7,6 +7,7 @@
 #include "InputTranslation/Mouse.h"
 #include "../../../../WindowSystem/include/WindowSystem/Events/WindowEvent.h"
 #include "../../Utils/Utf.h"
+#include "StyleTranslation/Style.h"
 #include "WindowsWindow.h"
 
 static std::wstring Utf8ToUtf16(const std::string& utf8Str)
@@ -116,8 +117,8 @@ void WindowSystem::WindowsWindow::SetWindowMode(WindowMode windowMode)
 
 	switch (windowMode) {
 	case WindowMode::Windowed: {
-		SetWindowLong(m_hwnd, GWL_STYLE, static_cast<DWORD>(m_saveWindowState.Style));
-		//SetWindowLong(m_hwnd, GWL_STYLE, WS_OVERLAPPEDWINDOW | WS_VISIBLE);
+		SetWindowLong(m_hwnd, GWL_STYLE, TranslateCustmoStyleToWin32(m_saveWindowState.Style));
+		SetWindowLong(m_hwnd, GWL_EXSTYLE, TranslateCustmoExStyleToWin32(m_saveWindowState.Style));
 
 		int x		= m_saveWindowState.X;
 		int y		= m_saveWindowState.Y;
@@ -230,17 +231,14 @@ bool WindowSystem::WindowsWindow::Init(const WindowProps& props)
 	wc.cbSize = sizeof(WNDCLASSEX);
 	GetClassInfoExW(GetModuleHandle(nullptr), L"LightWindow", &wc);
 
-	//DWORD style    = static_cast<std::underlying_type_t<Style  >>(m_settings.style);
-	//DWORD style = WS_OVERLAPPEDWINDOW;
-	DWORD style = static_cast<DWORD>(m_props.Style);
-	//DWORD ex_style = static_cast<std::underlying_type_t<ExStyle>>(m_settings.ex_style);
-	DWORD ex_style = 0;
+	DWORD style		= TranslateCustmoStyleToWin32	(m_props.Style);
+	DWORD exStyle	= TranslateCustmoExStyleToWin32	(m_props.Style);
 
 	RECT rect = { 0, 0, m_props.Width, m_props.Height };
 	AdjustWindowRect(&rect, style, FALSE);
 
 	m_hwnd = CreateWindowExW(
-		ex_style,
+		exStyle,
 		wc.lpszClassName,
 		Utf8ToUtf16(m_props.Title).c_str(),
 		style,

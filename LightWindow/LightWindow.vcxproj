@@ -158,6 +158,10 @@
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowPropsEnum.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowPropsEnums.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\Enums\BitmaskEnum.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\Enums\WindowPropsEnums.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\WindowProps.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\WindowPropsEnums.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Events\Event.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Events\KeyEvent.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Events\MouseEvent.h" />
@@ -167,6 +171,7 @@
     <ClInclude Include="WindowSystem\include\WindowSystem\WindowSystem.h" />
     <ClInclude Include="WindowSystem\src\Platform\Windows\InputTranslation\Keypad.h" />
     <ClInclude Include="WindowSystem\src\Platform\Windows\InputTranslation\Mouse.h" />
+    <ClInclude Include="WindowSystem\src\Platform\Windows\StyleTranslation\Style.h" />
     <ClInclude Include="WindowSystem\src\Platform\Windows\WindowsWindow.h" />
     <ClInclude Include="WindowSystem\src\Utils\Utf.h" />
     <ClInclude Include="WindowSystem\src\Utils\utf16_to_utf8.h" />
