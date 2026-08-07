@@ -27,7 +27,7 @@ WindowSystem::WindowsWindow::WindowsWindow(const WindowProps& props)
 	: m_hwnd(nullptr), m_eventCallback([](WindowSystem::Event::Event&) {}), m_shouldClose(false)
 {
 	m_props = props;
-	Init(props);
+	Init();
 }
 
 WindowSystem::WindowsWindow::~WindowsWindow()
@@ -52,6 +52,16 @@ void WindowSystem::WindowsWindow::PollEvents()
 		m_eventCallback(mse);
 		m_accumulatedScroll.ToZero();
 	}
+}
+
+WindowSystem::WindowProps WindowSystem::WindowsWindow::GetProps() const
+{
+	return m_props;
+}
+
+void* WindowSystem::WindowsWindow::GetWindowHandle() const
+{
+	return m_hwnd;
 }
 
 void WindowSystem::WindowsWindow::GetWindowRect(int& width, int& height) const
@@ -110,6 +120,11 @@ int WindowSystem::WindowsWindow::GetClientHeight() const
 	return -1;
 }
 
+//WindowSystem::WindowMode WindowSystem::WindowsWindow::GetWindowMode()
+//{
+//	return m_props.Mode;
+//}
+
 void WindowSystem::WindowsWindow::SetWindowMode(WindowMode windowMode)
 {
 	if (m_props.Mode == windowMode)
@@ -117,41 +132,49 @@ void WindowSystem::WindowsWindow::SetWindowMode(WindowMode windowMode)
 
 	switch (windowMode) {
 	case WindowMode::Windowed: {
-		SetWindowLong(m_hwnd, GWL_STYLE, TranslateCustmoStyleToWin32(m_saveWindowState.Style));
-		SetWindowLong(m_hwnd, GWL_EXSTYLE, TranslateCustmoExStyleToWin32(m_saveWindowState.Style));
+		DWORD style = StyleToWindows(m_saveWindowState.Style, m_saveWindowState.SpecStyle);
+		DWORD exStyle = ExStyleToWindows(m_saveWindowState.Style, m_saveWindowState.SpecStyle);
 
-		int x		= m_saveWindowState.X;
-		int y		= m_saveWindowState.Y;
-		int width	= m_saveWindowState.Width;
-		int height	= m_saveWindowState.Height;
+		SetWindowLongPtr(m_hwnd, GWL_STYLE, style);
+		SetWindowLongPtr(m_hwnd, GWL_EXSTYLE, exStyle);
 
-		SetWindowPos(m_hwnd, nullptr, x, y, width, height, SWP_SHOWWINDOW | SWP_FRAMECHANGED | SWP_NOZORDER | SWP_NOACTIVATE);
+		int x		= m_saveWindowState.Rect.left;
+		int y		= m_saveWindowState.Rect.top;
+		int width	= m_saveWindowState.Rect.right - m_saveWindowState.Rect.left;
+		int height	= m_saveWindowState.Rect.bottom - m_saveWindowState.Rect.top;
+
+		SetWindowPos(m_hwnd, nullptr, x, y, width, height, SWP_SHOWWINDOW | SWP_FRAMECHANGED);
+
+		m_props.Style = m_saveWindowState.Style;
+		m_props.SpecStyle.Windows = m_saveWindowState.SpecStyle;
 
 		m_props.Mode = WindowMode::Windowed;
 		
 		break;
 	}
 	case WindowMode::BorderlessFullscreen: {
-		RECT rect;
+		DWORD style = StyleToWindows(m_props.Style, m_props.SpecStyle.Windows);
+		//DWORD exStyle = ExStyleToWindows(m_props.Style, m_props.SpecStyle.Windows);
+		RECT rect = { };
 		::GetWindowRect(m_hwnd, &rect);
-		m_saveWindowState.X			= rect.left;
-		m_saveWindowState.Y			= rect.top;
-		m_saveWindowState.Width		= rect.right - rect.left;
-		m_saveWindowState.Height	= rect.bottom - rect.top;
-		m_saveWindowState.Style		= m_props.Style;
-
+		m_saveWindowState.Rect = rect;
+		
 		HMONITOR hMonitor = MonitorFromWindow(m_hwnd, MONITOR_DEFAULTTONEAREST);
 		MONITORINFO monitorInfo = { sizeof(MONITORINFO) };
 		GetMonitorInfoW(hMonitor, &monitorInfo);
 
-		SetWindowLong(m_hwnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
+		m_saveWindowState.Style = m_props.Style;
+		m_saveWindowState.SpecStyle = m_props.SpecStyle.Windows;
+		m_props.Style = WindowStyle::Popup | WindowStyle::Visible;
+		SetWindowLongPtr(m_hwnd, GWL_STYLE, StyleToWindows(m_props.Style, m_props.SpecStyle.Windows));
+		//SetWindowLongPtr(m_hwnd, GWL_EXSTYLE, WS_EX_APPWINDOW);
 
 		int x		= monitorInfo.rcMonitor.left;
 		int y		= monitorInfo.rcMonitor.top;
 		int width	= monitorInfo.rcMonitor.right - monitorInfo.rcMonitor.left;
 		int height	= monitorInfo.rcMonitor.bottom - monitorInfo.rcMonitor.top;
 
-		SetWindowPos(m_hwnd, HWND_TOP, x, y, width, height, SWP_FRAMECHANGED | SWP_NOACTIVATE);
+		SetWindowPos(m_hwnd, HWND_TOP, x, y, width, height, SWP_FRAMECHANGED);
 
 		m_props.Mode = WindowMode::BorderlessFullscreen;
 		
@@ -164,9 +187,13 @@ void WindowSystem::WindowsWindow::SetWindowMode(WindowMode windowMode)
 	}
 }
 
-WindowSystem::WindowMode WindowSystem::WindowsWindow::GetWindowMode()
+//WindowSystem::WindowStyle WindowSystem::WindowsWindow::GetStyle() const
+//{
+//	return m_props.Style;
+//}
+
+void WindowSystem::WindowsWindow::SetStyle(WindowStyle newStyle)
 {
-	return m_props.Mode;
 }
 
 void WindowSystem::WindowsWindow::Minimize()
@@ -215,7 +242,7 @@ void WindowSystem::WindowsWindow::Close()
 	m_shouldClose = true;
 }
 
-bool WindowSystem::WindowsWindow::Init(const WindowProps& props)
+bool WindowSystem::WindowsWindow::Init()
 {
 	HINSTANCE hInstance = GetModuleHandle(nullptr);
 
@@ -231,8 +258,8 @@ bool WindowSystem::WindowsWindow::Init(const WindowProps& props)
 	wc.cbSize = sizeof(WNDCLASSEX);
 	GetClassInfoExW(GetModuleHandle(nullptr), L"LightWindow", &wc);
 
-	DWORD style		= TranslateCustmoStyleToWin32	(m_props.Style);
-	DWORD exStyle	= TranslateCustmoExStyleToWin32	(m_props.Style);
+	DWORD style		= StyleToWindows(m_props.Style, m_props.SpecStyle.Windows);
+	DWORD exStyle	= ExStyleToWindows(m_props.Style, m_props.SpecStyle.Windows);
 
 	RECT rect = { 0, 0, m_props.Width, m_props.Height };
 	AdjustWindowRect(&rect, style, FALSE);
@@ -242,7 +269,7 @@ bool WindowSystem::WindowsWindow::Init(const WindowProps& props)
 		wc.lpszClassName,
 		Utf8ToUtf16(m_props.Title).c_str(),
 		style,
-		CW_USEDEFAULT, CW_USEDEFAULT,
+		m_props.PosX, m_props.PosY,
 		rect.right - rect.left,
 		rect.bottom - rect.top,
 		nullptr, nullptr, hInstance, this
@@ -250,6 +277,10 @@ bool WindowSystem::WindowsWindow::Init(const WindowProps& props)
 
 	if (!m_hwnd) return false;
 	s_windowCount++;
+
+	WindowMode mode = m_props.Mode;
+	m_props.Mode = WindowMode::Windowed;
+	SetWindowMode(mode);
 
 	ShowWindow(m_hwnd, SW_SHOW);
 	UpdateWindow(m_hwnd);
@@ -261,7 +292,7 @@ bool WindowSystem::WindowsWindow::RegisterWND(HINSTANCE& hInstance) const
 {
 	WNDCLASSEX wc = {};
 	wc.cbSize = sizeof(WNDCLASSEX);
-	wc.style = CS_DBLCLKS;
+	wc.style = WndClassStyleToWindows(m_props.Style, m_props.SpecStyle.Windows);
 	wc.lpfnWndProc = WindowsWindow::SetupWndProc;
 	wc.hInstance = hInstance;
 	wc.lpszClassName = L"LightWindow";
@@ -325,7 +356,9 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 	}
 	case WM_MOVE: {
 		int xPos = (short)LOWORD(lParam);
+		m_props.PosX = xPos;
 		int yPos = (short)HIWORD(lParam);
+		m_props.PosX = yPos;
 		WindowSystem::Event::WindowMovedEvent event(xPos, yPos);
 		m_eventCallback(event);
 		return 0;

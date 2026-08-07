@@ -126,7 +126,7 @@ enum class KeypadCode : std::uint16_t {
 };
 using Keypad = KeypadCode;
 
-constexpr std::uint16_t operator+(KeypadCode code) noexcept {
+inline constexpr std::uint16_t operator+(KeypadCode code) noexcept {
 	return static_cast<std::underlying_type_t<Keypad>>(code);
 }
 

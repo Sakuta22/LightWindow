@@ -30,7 +30,7 @@ enum class MouseCode : std::uint8_t {
 };
 using Mouse = MouseCode;
 
-constexpr std::uint8_t operator+(MouseCode code) noexcept {
+inline constexpr std::uint8_t operator+(MouseCode code) noexcept {
 	return static_cast<std::underlying_type_t<Mouse>>(code);
 }
 

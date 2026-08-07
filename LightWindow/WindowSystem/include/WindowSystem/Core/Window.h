@@ -22,6 +22,11 @@ public:
 
 	virtual void PollEvents() = 0;
 
+	virtual WindowProps GetProps() const = 0;
+	// seters
+
+	virtual void* GetWindowHandle() const = 0;
+
 	virtual void GetWindowRect(int &width, int &height) const = 0;
 	virtual int  GetWindowWidth()  const = 0;
 	virtual int  GetWindowHeight() const = 0;
@@ -30,8 +35,11 @@ public:
 	virtual int  GetClientWidth()  const = 0;
 	virtual int  GetClientHeight() const = 0;
 
+	//virtual WindowStyle GetStyle() const = 0;
+	virtual void		SetStyle(WindowStyle newStyle) = 0;
+
 	virtual void		SetWindowMode(WindowMode windowMode) = 0;
-	virtual WindowMode	GetWindowMode() = 0;
+	//virtual WindowMode	GetWindowMode() = 0;
 	
 	virtual void Minimize() = 0;
 	virtual void Maximize() = 0;

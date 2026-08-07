@@ -14,6 +14,10 @@ public:
 
 	void PollEvents() override;
 
+	WindowProps GetProps() const override;
+
+	void* GetWindowHandle() const override;
+
 	void GetWindowRect(int& width, int& height) const override;
 	int  GetWindowWidth() const override;
 	int  GetWindowHeight() const override;
@@ -22,8 +26,11 @@ public:
 	int  GetClientWidth() const override;
 	int  GetClientHeight() const override;
 
+	//WindowMode GetWindowMode() override;
 	void SetWindowMode(WindowMode windowMode) override;
-	WindowMode GetWindowMode() override;
+
+	//WindowStyle GetStyle()const override;
+	void SetStyle(WindowStyle newStyle) override;
 
 	void Minimize() override;
 	void Maximize() override;
@@ -43,7 +50,7 @@ public:
 	void Close() override;
 
 private:
-	bool Init(const WindowProps& props);
+	bool Init();
 	bool RegisterWND(HINSTANCE& hInstance) const;
 	//void ShutDown();
 
@@ -77,9 +84,9 @@ private:
 
 	// SaveWindowState For WindowMode
 	struct SaveWindowState {
-		std::uint32_t X = 0, Y = 0;
-		std::uint32_t Width = 500, Height = 500;
-		WindowStyle Style = WindowStyle::Default;
+		RECT				Rect		= {};
+		WindowStyle			Style		= WindowStyle::Default;
+		WindowsSpecStyle	SpecStyle	= WindowsSpecStyle::Default;
 	};
 	SaveWindowState m_saveWindowState;
 };

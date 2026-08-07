@@ -1,8 +1,8 @@
 #pragma once
 #include <Windows.h>
-#include "../../../../include/WindowSystem/Core/WindowProps/Enums/WindowPropsEnums.h"
+#include "../../../../include/WindowSystem/Core/WindowProps/WindowPropsEnums.h"
 
-inline DWORD TranslateCustmoStyleToWin32(WindowSystem::WindowStyle style) {
+inline DWORD StyleToWindows(WindowSystem::WindowStyle style, WindowSystem::WindowsSpecStyle specStyle) {
 	using namespace WindowSystem;
 
 	if (style == WindowStyle::None) {
@@ -41,6 +41,10 @@ inline DWORD TranslateCustmoStyleToWin32(WindowSystem::WindowStyle style) {
 		windowsStyle |= WS_MAXIMIZEBOX;
 	}
 
+	if (HasFlag(style, WindowStyle::Visible)) {
+		windowsStyle |= WS_VISIBLE;
+	}
+
 	if (windowsStyle == 0) {
 		return WS_POPUP;
 	}
@@ -48,7 +52,7 @@ inline DWORD TranslateCustmoStyleToWin32(WindowSystem::WindowStyle style) {
 	return windowsStyle;
 }
 
-inline DWORD TranslateCustmoExStyleToWin32(WindowSystem::WindowStyle style) {
+inline DWORD ExStyleToWindows(WindowSystem::WindowStyle style, WindowSystem::WindowsSpecStyle specStyle) {
 	using namespace WindowSystem;
 	
 	DWORD windowsExStyle = 0;
@@ -66,4 +70,28 @@ inline DWORD TranslateCustmoExStyleToWin32(WindowSystem::WindowStyle style) {
 	}
 
 	return windowsExStyle;
+}
+
+inline DWORD WndClassStyleToWindows(WindowSystem::WindowStyle style, WindowSystem::WindowsSpecStyle specStyle) {
+	using namespace WindowSystem;
+
+	DWORD windowsWndClassStyle = 0;
+
+	if (HasFlag(specStyle, WindowsSpecStyle::DoubleCliсk)) {
+		windowsWndClassStyle |= CS_DBLCLKS;
+	}
+
+	if (HasFlag(specStyle, WindowsSpecStyle::DropShadow)) {
+		windowsWndClassStyle |= CS_DROPSHADOW;
+	}
+
+	if (HasFlag(specStyle, WindowsSpecStyle::NoClose)) {
+		windowsWndClassStyle |= CS_NOCLOSE;
+	}
+
+	if (HasFlag(specStyle, WindowsSpecStyle::OwnDC)) {
+		windowsWndClassStyle |= CS_OWNDC;
+	}
+
+	return windowsWndClassStyle;
 }

@@ -19,7 +19,7 @@ bool KeyPressed(const ws::Event::KeyPressedEvent& e) {
 	}
 	
 	if (e.GetKeyCode() == ws::Input::Keypad::F11) {
-		if (window.GetWindowMode() == ws::WindowMode::Windowed) {
+		if (window.GetProps().Mode == ws::WindowMode::Windowed) {
 			window.SetWindowMode(ws::WindowMode::BorderlessFullscreen);
 		}
 		else {
@@ -86,18 +86,20 @@ bool MM(const ws::Event::MouseMovedEvent& e) {
 	return true;
 }
 
+const app::ApplicationProps SetProperties() {
+	app::ApplicationProps appProps;
+	//appProps.WinProps.Mode = ws::WindowMode::BorderlessFullscreen;
+	//appProps.WinProps.PosX = -100;
+	//appProps.WinProps.PosY = -100;
+	//appProps.WinProps.Style = ws::Disable(appProps.WinProps.Style, ws::WindowStyle::CloseButton);
+	appProps.WinProps.Style &= ~ws::WindowStyle::CloseButton;
+	return appProps;
+}
+
 class Game : public app::Application {
 public:
 	Game()
-		: Application(
-			{ 
-				.WinProps = 
-				{
-					.Title = "kakashki",
-					.Style = WindowSystem::WindowStyle::Standard & ~(WindowSystem::WindowStyle::MaximizeButton)
-				} 
-			}
-		) { }
+		: Application(SetProperties()) { }
 
 protected:
 	void OnInit() override {

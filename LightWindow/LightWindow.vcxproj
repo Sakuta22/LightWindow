@@ -159,7 +159,9 @@
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowPropsEnum.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowPropsEnums.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\Enums\BitmaskEnum.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\Enums\PlatformSpecPropsEnums.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\Enums\WindowPropsEnums.h" />
+    <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\PlatformSpecProps.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\WindowProps.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Core\WindowProps\WindowPropsEnums.h" />
     <ClInclude Include="WindowSystem\include\WindowSystem\Events\Event.h" />
