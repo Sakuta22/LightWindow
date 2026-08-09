@@ -1,9 +1,12 @@
 #pragma once
 #include <Windows.h>
-#include "../../../../include/WindowSystem/Core/WindowProps/WindowPropsEnums.h"
+#include "../../../../include/WindowSystem/Core/WindowProps/WindowProps.h"
 
-inline DWORD StyleToWindows(WindowSystem::WindowStyle style, WindowSystem::WindowsSpecStyle specStyle) {
+inline DWORD StyleToWindows(const WindowSystem::WindowProps& props) {
 	using namespace WindowSystem;
+
+	WindowStyle			style		= props.Style;
+	WindowsSpecStyle	specStyle	= props.SpecStyle.Windows;
 
 	if (style == WindowStyle::None) {
 		return WS_POPUP;
@@ -52,8 +55,11 @@ inline DWORD StyleToWindows(WindowSystem::WindowStyle style, WindowSystem::Windo
 	return windowsStyle;
 }
 
-inline DWORD ExStyleToWindows(WindowSystem::WindowStyle style, WindowSystem::WindowsSpecStyle specStyle) {
+inline DWORD ExStyleToWindows(const WindowSystem::WindowProps& props) {
 	using namespace WindowSystem;
+
+	WindowStyle			style		= props.Style;
+	WindowsSpecStyle	specStyle	= props.SpecStyle.Windows;
 	
 	DWORD windowsExStyle = 0;
 
@@ -72,8 +78,11 @@ inline DWORD ExStyleToWindows(WindowSystem::WindowStyle style, WindowSystem::Win
 	return windowsExStyle;
 }
 
-inline DWORD WndClassStyleToWindows(WindowSystem::WindowStyle style, WindowSystem::WindowsSpecStyle specStyle) {
+inline DWORD WndClassStyleToWindows(const WindowSystem::WindowProps& props) {
 	using namespace WindowSystem;
+
+	WindowStyle			style		= props.Style;
+	WindowsSpecStyle	specStyle	= props.SpecStyle.Windows;
 
 	DWORD windowsWndClassStyle = 0;
 

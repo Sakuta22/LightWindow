@@ -70,9 +70,23 @@ private:
 
 	// SaveWindowState For WindowMode
 	struct SaveWindowState {
-		RECT				Rect		= {};
+		std::int32_t		PosX		= CW_USEDEFAULT;
+		std::int32_t		PosY		= CW_USEDEFAULT;
+		std::int32_t		Width		= 500;
+		std::int32_t		Height		= 500;
 		WindowStyle			Style		= WindowStyle::Default;
 		WindowsSpecStyle	SpecStyle	= WindowsSpecStyle::Default;
+
+		SaveWindowState& operator=(WindowProps& props) {
+			PosX		= props.PosX;
+			PosY		= props.PosY;
+			Width		= props.Width;
+			Height		= props.Height;
+			Style		= props.Style;
+			SpecStyle	= props.SpecStyle.Windows;
+
+			return *this;
+		}
 	};
 	SaveWindowState m_saveWindowState;
 };

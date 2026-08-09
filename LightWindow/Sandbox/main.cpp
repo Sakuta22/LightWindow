@@ -109,7 +109,7 @@ bool MM(const ws::Event::MouseMovedEvent& e) {
 
 const app::ApplicationProps SetProperties() {
 	app::ApplicationProps appProps;
-	//appProps.WinProps.Mode = ws::WindowMode::BorderlessFullscreen;
+	appProps.WinProps.Mode = ws::WindowMode::BorderlessFullscreen;
 	//appProps.WinProps.PosX = -100;
 	//appProps.WinProps.PosY = -100;
 	//appProps.WinProps.Style = ws::Disable(appProps.WinProps.Style, ws::WindowStyle::CloseButton);
