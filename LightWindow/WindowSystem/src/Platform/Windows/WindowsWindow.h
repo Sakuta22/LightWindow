@@ -12,25 +12,17 @@ public:
 	explicit WindowsWindow(const WindowProps& props = {});
 	~WindowsWindow() override;
 
+	void SetEventCallback(const EventCallbackFn& callback) override;
+	
 	void PollEvents() override;
 
 	WindowProps GetProps() const override;
-
-	void* GetWindowHandle() const override;
-
-	void GetWindowRect(int& width, int& height) const override;
-	int  GetWindowWidth() const override;
-	int  GetWindowHeight() const override;
-
-	void GetClientRect(int& width, int& height) const override;
-	int  GetClientWidth() const override;
-	int  GetClientHeight() const override;
-
-	//WindowMode GetWindowMode() override;
+	void SetTitle(const std::string& title) override;
+	void SetPosition(std::int32_t posX, std::int32_t posY) override;
+	void SetRect(std::int32_t width, std::int32_t height) override;
+	void SetStyle(WindowStyle style) override;
 	void SetWindowMode(WindowMode windowMode) override;
-
-	//WindowStyle GetStyle()const override;
-	void SetStyle(WindowStyle newStyle) override;
+	void SetSpecStyle(WindowProps::SpecStyleOS specStyle) override;
 
 	void Minimize() override;
 	void Maximize() override;
@@ -38,12 +30,6 @@ public:
 
 	void Show() override;
 	void Hide() override;
-
-	void SetTitle(const std::string& title) override;
-
-	void SetEventCallback(const EventCallbackFn& callback) override;
-
-	//void* GetNativeHandle() const override;
 
 	bool ShouldClose() const override;
 

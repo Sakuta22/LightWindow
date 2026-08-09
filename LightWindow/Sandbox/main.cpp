@@ -27,6 +27,27 @@ bool KeyPressed(const ws::Event::KeyPressedEvent& e) {
 		}
 	}
 
+	ws::WindowProps wProps = window.GetProps();
+	if (e.GetKeyCode() == ws::Input::Keypad::Z) {
+		window.SetRect(wProps.Width + 10, wProps.Height + 10);
+	}
+	else if (e.GetKeyCode() == ws::Input::Keypad::X) {
+		window.SetRect(wProps.Width - 10, wProps.Height - 10);
+	}
+
+	if (e.GetKeyCode() == ws::Input::Keypad::W) {
+		window.SetPosition(wProps.PosX, wProps.PosY - 10);
+	}
+	else if (e.GetKeyCode() == ws::Input::Keypad::A) {
+		window.SetPosition(wProps.PosX - 10, wProps.PosY);
+	}
+	else if (e.GetKeyCode() == ws::Input::Keypad::S) {
+		window.SetPosition(wProps.PosX, wProps.PosY + 10);
+	}
+	else if (e.GetKeyCode() == ws::Input::Keypad::D) {
+		window.SetPosition(wProps.PosX + 10, wProps.PosY);
+	}
+
 	return true;
 }
 

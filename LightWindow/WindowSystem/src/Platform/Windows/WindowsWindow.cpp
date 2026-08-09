@@ -37,6 +37,11 @@ WindowSystem::WindowsWindow::~WindowsWindow()
 	}
 }
 
+void WindowSystem::WindowsWindow::SetEventCallback(const EventCallbackFn& callback)
+{
+	m_eventCallback = callback;
+}
+
 void WindowSystem::WindowsWindow::PollEvents()
 {
 	MSG msg;
@@ -59,71 +64,29 @@ WindowSystem::WindowProps WindowSystem::WindowsWindow::GetProps() const
 	return m_props;
 }
 
-void* WindowSystem::WindowsWindow::GetWindowHandle() const
+void WindowSystem::WindowsWindow::SetTitle(const std::string& title)
 {
-	return m_hwnd;
+	m_props.Title = title;
+	SetWindowTextW(m_hwnd, Utf8ToUtf16(m_props.Title).c_str());
 }
 
-void WindowSystem::WindowsWindow::GetWindowRect(int& width, int& height) const
+void WindowSystem::WindowsWindow::SetPosition(std::int32_t posX, std::int32_t posY)
 {
-	width = height = -1;
-	RECT rect;
-	if (::GetWindowRect(m_hwnd, &rect)) {
-		width  = rect.right  - rect.left;
-		height = rect.bottom - rect.top;
-	}
+	m_props.PosX = posX; m_props.PosY = posY;
+	SetWindowPos(m_hwnd, NULL, posX, posY, 0, 0, SWP_NOSIZE | SWP_NOZORDER);
 }
 
-int WindowSystem::WindowsWindow::GetWindowWidth() const
+void WindowSystem::WindowsWindow::SetRect(std::int32_t width, std::int32_t height)
 {
-	RECT rect;
-	if (::GetWindowRect(m_hwnd, &rect)) {
-		return rect.right - rect.left;
-	}
-	return -1;
+	m_props.Width = width; m_props.Height = height;
+	RECT rect = { 0, 0, m_props.Width, m_props.Height };
+	AdjustWindowRect(&rect, StyleToWindows(m_props.Style, m_props.SpecStyle.Windows), FALSE);
+	SetWindowPos(m_hwnd, NULL, 0, 0, rect.right - rect.left, rect.bottom - rect.top, SWP_NOMOVE | SWP_NOZORDER);
 }
 
-int WindowSystem::WindowsWindow::GetWindowHeight() const
+void WindowSystem::WindowsWindow::SetStyle(WindowStyle newStyle)
 {
-	RECT rect;
-	if (::GetWindowRect(m_hwnd, &rect)) {
-		return rect.bottom - rect.top;
-	}
-	return -1;
 }
-
-void WindowSystem::WindowsWindow::GetClientRect(int& width, int& height) const
-{
-	width = height = -1;
-	RECT rect;
-	if (::GetClientRect(m_hwnd, &rect)) {
-		width  = rect.right  - rect.left;
-		height = rect.bottom - rect.top;
-	}
-}
-
-int WindowSystem::WindowsWindow::GetClientWidth() const
-{
-	RECT rect;
-	if (::GetClientRect(m_hwnd, &rect)) {
-		return rect.right - rect.left;
-	}
-	return -1;
-}
-
-int WindowSystem::WindowsWindow::GetClientHeight() const
-{
-	RECT rect;
-	if (::GetClientRect(m_hwnd, &rect)) {
-		return rect.bottom - rect.top;
-	}
-	return -1;
-}
-
-//WindowSystem::WindowMode WindowSystem::WindowsWindow::GetWindowMode()
-//{
-//	return m_props.Mode;
-//}
 
 void WindowSystem::WindowsWindow::SetWindowMode(WindowMode windowMode)
 {
@@ -187,12 +150,7 @@ void WindowSystem::WindowsWindow::SetWindowMode(WindowMode windowMode)
 	}
 }
 
-//WindowSystem::WindowStyle WindowSystem::WindowsWindow::GetStyle() const
-//{
-//	return m_props.Style;
-//}
-
-void WindowSystem::WindowsWindow::SetStyle(WindowStyle newStyle)
+void WindowSystem::WindowsWindow::SetSpecStyle(WindowProps::SpecStyleOS specStyle)
 {
 }
 
@@ -219,17 +177,6 @@ void WindowSystem::WindowsWindow::Show()
 void WindowSystem::WindowsWindow::Hide()
 {
 	ShowWindow(m_hwnd, SW_HIDE);
-}
-
-void WindowSystem::WindowsWindow::SetTitle(const std::string& title)
-{
-	m_props.Title = title;
-	SetWindowTextW(m_hwnd, Utf8ToUtf16(m_props.Title).c_str());
-}
-
-void WindowSystem::WindowsWindow::SetEventCallback(const EventCallbackFn& callback)
-{
-	m_eventCallback = callback;
 }
 
 bool WindowSystem::WindowsWindow::ShouldClose() const
@@ -355,11 +302,13 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 		return 0;
 	}
 	case WM_MOVE: {
-		int xPos = (short)LOWORD(lParam);
-		m_props.PosX = xPos;
-		int yPos = (short)HIWORD(lParam);
-		m_props.PosX = yPos;
-		WindowSystem::Event::WindowMovedEvent event(xPos, yPos);
+		//int xPos = (short)LOWORD(lParam);
+		//int yPos = (short)HIWORD(lParam);
+		RECT rect;
+		GetWindowRect(m_hwnd, &rect);
+		m_props.PosX = rect.left;
+		m_props.PosY = rect.top;
+		WindowSystem::Event::WindowMovedEvent event(m_props.PosX, m_props.PosY);
 		m_eventCallback(event);
 		return 0;
 	}
