@@ -11,6 +11,10 @@ inline constexpr Enum operator&(Enum a, Enum b) noexcept { \
     using U = std::underlying_type_t<Enum>; \
     return static_cast<Enum>(static_cast<U>(a) & static_cast<U>(b)); \
 } \
+inline constexpr Enum operator^(Enum a, Enum b) noexcept { \
+    using U = std::underlying_type_t<Enum>; \
+    return static_cast<Enum>(static_cast<U>(a) ^ static_cast<U>(b)); \
+} \
 inline constexpr Enum operator~(Enum a) noexcept { \
     using U = std::underlying_type_t<Enum>; \
     return static_cast<Enum>(~static_cast<U>(a)); \
@@ -21,6 +25,9 @@ inline constexpr Enum& operator|=(Enum& a, Enum b) noexcept { \
 inline constexpr Enum& operator&=(Enum& a, Enum b) noexcept { \
     return a = a & b; \
 } \
+inline constexpr Enum& operator^=(Enum& a, Enum b) noexcept { \
+    return a = a ^ b; \
+} \
 inline constexpr bool HasFlag(Enum mask, Enum flag) noexcept { \
     using U = std::underlying_type_t<Enum>; \
     return static_cast<U>(mask & flag) != static_cast<U>(0); \
@@ -30,12 +37,15 @@ inline constexpr Enum& Enable(Enum& mask, Enum flag) noexcept { \
 } \
 inline constexpr Enum& Disable(Enum& mask, Enum flag) noexcept { \
     return mask &= ~flag; \
-} 
+} \
+inline constexpr Enum& Toggle(Enum& mask, Enum flag) noexcept { \
+    return mask ^= flag; \
+}
 
 namespace WindowSystem {
 
 	enum class WindowStyle : std::uint32_t {
-		None			= 0,
+		None				= 0,
 
 		TitleBar		= 1 << 0,
 		Resizable		= 1 << 1,
@@ -47,9 +57,10 @@ namespace WindowSystem {
 
 		AlwaysOnTop		= 1 << 7,
 		Transparent		= 1 << 8,
-		TaskbarIcon		= 1 << 9,
-		Focused			= 1 << 10,
-		Popup			= 1 << 11,
+		ThroughClick	= 1 << 9,
+		TaskbarIcon		= 1 << 10,
+		Focused			= 1 << 11,
+		Popup			= 1 << 12,
 
 		Borderless		= None,
 		Unframed		= Border,

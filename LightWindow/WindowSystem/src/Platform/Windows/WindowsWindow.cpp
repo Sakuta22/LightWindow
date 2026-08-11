@@ -91,6 +91,54 @@ void WindowSystem::WindowsWindow::SetRect(std::int32_t width, std::int32_t heigh
 void WindowSystem::WindowsWindow::SetStyle(WindowStyle style)
 {
 	m_props.Style = style;
+
+	//if (!m_hwnd) return;
+
+	DWORD dwStyle = StyleToWindows(m_props);
+	DWORD dwExStyle = ExStyleToWindows(m_props);
+
+	SetWindowLongW(m_hwnd, GWL_STYLE, dwStyle);
+	SetWindowLongW(m_hwnd, GWL_EXSTYLE, dwExStyle);
+
+	HMENU hMenu = GetSystemMenu(m_hwnd, FALSE);
+	if (hMenu) {
+		if (HasFlag(style, WindowStyle::CloseButton)) {
+			// Активируем кнопку закрытия
+			EnableMenuItem(hMenu, SC_CLOSE, MF_BYCOMMAND | MF_ENABLED);
+		}
+		else {
+			// Отключаем и делаем серой кнопку закрытия
+			EnableMenuItem(hMenu, SC_CLOSE, MF_BYCOMMAND | MF_GRAYED);
+		}
+	}
+	DrawMenuBar(m_hwnd);
+
+	// 2. Если включена прозрачность, настраиваем параметры прозрачности по умолчанию
+	if (HasFlag(style, WindowStyle::Transparent)) {
+		// Устанавливаем непрозрачное альфа-состояние, чтобы окно было видно
+		SetLayeredWindowAttributes(m_hwnd, 0, m_props.Alpha, LWA_ALPHA);
+	}
+
+	// 3. Обновляем Z-порядок (поверх остальных окон или нет)
+	HWND hWndInsertAfter = (HasFlag(style, WindowStyle::AlwaysOnTop)) ? HWND_TOPMOST : HWND_NOTOPMOST;
+
+	// 4. КРИТИЧЕСКИ ВАЖНО: Вызываем SetWindowPos с флагом SWP_FRAMECHANGED, 
+	// чтобы применить новые рамки окна мгновенно на экране!
+	SetWindowPos(m_hwnd, hWndInsertAfter, 0, 0, 0, 0,
+		SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+
+	// 5. Если запрошен фокус, активируем окно
+	if (HasFlag(style, WindowStyle::Focused)) {
+		SetForegroundWindow(m_hwnd);
+		SetFocus(m_hwnd);
+	}
+}
+
+void WindowSystem::WindowsWindow::SetAlpha(std::uint8_t alpha)
+{
+	alpha = (alpha < 0 ? 0 : (alpha < 255 ? alpha : 255));
+	m_props.Alpha = alpha;
+	SetStyle(m_props.Style);
 }
 
 void WindowSystem::WindowsWindow::SetWindowMode(WindowMode windowMode)
@@ -244,6 +292,8 @@ bool WindowSystem::WindowsWindow::Init()
 
 	if (!m_hwnd) return false;
 	s_windowCount++;
+
+	SetStyle(m_props.Style);
 
 	m_saveWindowState = m_props;
 	WindowMode mode = m_props.Mode;

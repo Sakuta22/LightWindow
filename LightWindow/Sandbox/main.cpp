@@ -48,6 +48,29 @@ bool KeyPressed(const ws::Event::KeyPressedEvent& e) {
 		window.SetPosition(wProps.PosX + 10, wProps.PosY);
 	}
 
+	if (e.GetKeyCode() == ws::Input::Keypad::I) {
+		window.SetStyle(ws::Toggle(wProps.Style, ws::WindowStyle::CloseButton));
+	}
+	else if (e.GetKeyCode() == ws::Input::Keypad::O) {
+		window.SetStyle(ws::Toggle(wProps.Style, ws::WindowStyle::MinimizeButton));
+	}
+	else if (e.GetKeyCode() == ws::Input::Keypad::P) {
+		window.SetStyle(ws::Toggle(wProps.Style, ws::WindowStyle::MaximizeButton));
+	}
+
+	if (e.GetKeyCode() == ws::Input::Keypad::E) {
+		window.SetAlpha(wProps.Alpha - 5);
+	}
+	else if (e.GetKeyCode() == ws::Input::Keypad::R) {
+		window.SetAlpha(wProps.Alpha + 5);
+	}
+	else if (e.GetKeyCode() == ws::Input::Keypad::T) {
+		window.SetStyle(ws::Toggle(wProps.Style, ws::WindowStyle::Transparent));
+	}
+	else if (e.GetKeyCode() == ws::Input::Keypad::Y) {
+		window.SetStyle(ws::Toggle(wProps.Style, ws::WindowStyle::ThroughClick));
+	}
+
 	return true;
 }
 

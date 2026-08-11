@@ -12,6 +12,7 @@ struct WindowProps {
 	std::int32_t Height	= 500;
 
 	WindowStyle  Style	= WindowStyle::Default;
+	std::uint8_t Alpha	= 255;
 	WindowMode   Mode	= WindowMode::Windowed;
 
 	struct SpecStyleOS {

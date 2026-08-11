@@ -71,6 +71,10 @@ inline DWORD ExStyleToWindows(const WindowSystem::WindowProps& props) {
 		windowsExStyle |= WS_EX_LAYERED;
 	}
 
+	if (HasFlag(style, WindowStyle::ThroughClick)) {
+		windowsExStyle |= WS_EX_TRANSPARENT;
+	}
+
 	if (HasFlag(style, WindowStyle::TaskbarIcon)) {
 		windowsExStyle |= WS_EX_APPWINDOW;
 	}

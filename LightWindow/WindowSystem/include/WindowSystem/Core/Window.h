@@ -31,6 +31,7 @@ public:
 	virtual void SetPosition(std::int32_t posX, std::int32_t posY) = 0;
 	virtual void SetRect(std::int32_t width, std::int32_t height) = 0;
 	virtual void SetStyle(WindowStyle style) = 0;
+	virtual void SetAlpha(std::uint8_t alpha) = 0;
 	virtual void SetWindowMode(WindowMode windowMode) = 0;
 	virtual void SetSpecStyle(WindowProps::SpecStyleOS specStyle) = 0;
 	

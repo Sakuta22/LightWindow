@@ -21,6 +21,7 @@ public:
 	void SetPosition(std::int32_t posX, std::int32_t posY) override;
 	void SetRect(std::int32_t width, std::int32_t height) override;
 	void SetStyle(WindowStyle style) override;
+	void SetAlpha(std::uint8_t alpha) override;
 	void SetWindowMode(WindowMode windowMode) override;
 	void SetSpecStyle(WindowProps::SpecStyleOS specStyle) override;
 
