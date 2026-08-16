@@ -103,31 +103,21 @@ void WindowSystem::WindowsWindow::SetStyle(WindowStyle style)
 	HMENU hMenu = GetSystemMenu(m_hwnd, FALSE);
 	if (hMenu) {
 		if (HasFlag(style, WindowStyle::CloseButton)) {
-			// Активируем кнопку закрытия
 			EnableMenuItem(hMenu, SC_CLOSE, MF_BYCOMMAND | MF_ENABLED);
 		}
 		else {
-			// Отключаем и делаем серой кнопку закрытия
 			EnableMenuItem(hMenu, SC_CLOSE, MF_BYCOMMAND | MF_GRAYED);
 		}
 	}
 	DrawMenuBar(m_hwnd);
 
-	// 2. Если включена прозрачность, настраиваем параметры прозрачности по умолчанию
 	if (HasFlag(style, WindowStyle::Transparent)) {
-		// Устанавливаем непрозрачное альфа-состояние, чтобы окно было видно
 		SetLayeredWindowAttributes(m_hwnd, 0, m_props.Alpha, LWA_ALPHA);
 	}
 
-	// 3. Обновляем Z-порядок (поверх остальных окон или нет)
 	HWND hWndInsertAfter = (HasFlag(style, WindowStyle::AlwaysOnTop)) ? HWND_TOPMOST : HWND_NOTOPMOST;
+	SetWindowPos(m_hwnd, hWndInsertAfter, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED);
 
-	// 4. КРИТИЧЕСКИ ВАЖНО: Вызываем SetWindowPos с флагом SWP_FRAMECHANGED, 
-	// чтобы применить новые рамки окна мгновенно на экране!
-	SetWindowPos(m_hwnd, hWndInsertAfter, 0, 0, 0, 0,
-		SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED);
-
-	// 5. Если запрошен фокус, активируем окно
 	if (HasFlag(style, WindowStyle::Focused)) {
 		SetForegroundWindow(m_hwnd);
 		SetFocus(m_hwnd);
@@ -245,6 +235,32 @@ void WindowSystem::WindowsWindow::Show()
 void WindowSystem::WindowsWindow::Hide()
 {
 	ShowWindow(m_hwnd, SW_HIDE);
+}
+
+bool WindowSystem::WindowsWindow::IsKeyPressed(Input::KeypadCode key) const
+{
+	return m_inputState.KeypadState[+key];
+}
+
+bool WindowSystem::WindowsWindow::IsButtonPressed(Input::MouseCode button) const
+{
+	return m_inputState.MouseState[+button];
+}
+
+void WindowSystem::WindowsWindow::GetMousePosition(std::int32_t& x, std::int32_t& y) const
+{
+	x = m_inputState.MousePosX;
+	y = m_inputState.MousePosY;
+}
+
+std::int32_t WindowSystem::WindowsWindow::GetMousePositionX() const
+{
+	return m_inputState.MousePosX;
+}
+
+std::int32_t WindowSystem::WindowsWindow::GetMousePositionY() const
+{
+	return m_inputState.MousePosY;
 }
 
 bool WindowSystem::WindowsWindow::ShouldClose() const
@@ -386,6 +402,9 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 	case WM_KEYDOWN: 
 	case WM_SYSKEYDOWN: {
 		WindowSystem::Input::KeypadCode keypadCode = TranslateWin32KeypadToCustom(wParam, lParam);
+
+		m_inputState.KeypadState[+keypadCode] = true;
+
 		int originalKeypadCode = static_cast<int>(wParam);
 		WindowSystem::Event::KeyPressedEvent event(keypadCode, originalKeypadCode);
 		m_eventCallback(event);
@@ -394,6 +413,9 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 	case WM_KEYUP: 
 	case WM_SYSKEYUP: {
 		WindowSystem::Input::KeypadCode keypadCode = TranslateWin32KeypadToCustom(wParam, lParam);
+
+		m_inputState.KeypadState[+keypadCode] = false;
+
 		int originalKeypadCode = static_cast<int>(wParam);
 		WindowSystem::Event::KeyReleasedEvent event(keypadCode, originalKeypadCode);
 		m_eventCallback(event);
@@ -402,6 +424,10 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 	case WM_MOUSEMOVE: {
 		int xPos = (short)LOWORD(lParam);
 		int yPos = (short)HIWORD(lParam);
+
+		m_inputState.MousePosX = xPos;
+		m_inputState.MousePosY = yPos;
+
 		WindowSystem::Event::MouseMovedEvent event(xPos, yPos);
 		m_eventCallback(event);
 		return 0;
@@ -423,6 +449,11 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 		WindowSystem::Input::MouseCode mouseCode = TranslateWin32MouseToCustom(msg, wParam);
 		int xPos = (short)LOWORD(lParam);
 		int yPos = (short)HIWORD(lParam);
+
+		m_inputState.MouseState[+mouseCode] = true;
+		m_inputState.MousePosX = xPos;
+		m_inputState.MousePosY = yPos;
+
 		WindowSystem::Event::MouseButtonPressedEvent event(mouseCode, xPos, yPos);
 		m_eventCallback(event);
 		return 0;
@@ -434,6 +465,11 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 		WindowSystem::Input::MouseCode mouseCode = TranslateWin32MouseToCustom(msg, wParam);
 		int xPos = (short)LOWORD(lParam);
 		int yPos = (short)HIWORD(lParam);
+
+		m_inputState.MouseState[+mouseCode] = false;
+		m_inputState.MousePosX = xPos;
+		m_inputState.MousePosY = yPos;
+
 		WindowSystem::Event::MouseButtonReleasedEvent event(mouseCode, xPos, yPos);
 		m_eventCallback(event);
 		return 0;
@@ -445,6 +481,10 @@ LRESULT WindowSystem::WindowsWindow::MainWndProc(UINT msg, WPARAM wParam, LPARAM
 		WindowSystem::Input::MouseCode mouseCode = TranslateWin32MouseToCustom(msg, wParam);
 		int xPos = (short)LOWORD(lParam);
 		int yPos = (short)HIWORD(lParam);
+
+		m_inputState.MousePosX = xPos;
+		m_inputState.MousePosY = yPos;
+
 		WindowSystem::Event::MouseButtonDoubleClickEvent event(mouseCode, xPos, yPos);
 		m_eventCallback(event);
 		return 0;

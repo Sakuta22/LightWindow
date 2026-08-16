@@ -2,6 +2,9 @@
 #include <Windows.h>
 #include <cstdint>
 #include <string>
+#include <bitset>
+#include "../../../include/WindowSystem/Input/KeypadCodes.h"
+#include "../../../include/WindowSystem/Input/MouseCodes.h"
 #include "../../../include/WindowSystem/Core/Window.h"
 #include "../../../include/WindowSystem/Core/WindowProps/WindowProps.h"
 
@@ -16,6 +19,7 @@ public:
 	
 	void PollEvents() override;
 
+	// PROPS
 	WindowProps GetProps() const override;
 	void SetTitle(const std::string& title) override;
 	void SetPosition(std::int32_t posX, std::int32_t posY) override;
@@ -31,6 +35,13 @@ public:
 
 	void Show() override;
 	void Hide() override;
+
+	// INPUT
+	bool IsKeyPressed(Input::KeypadCode key) const;
+	bool IsButtonPressed(Input::MouseCode button) const;
+	void GetMousePosition(std::int32_t& x, std::int32_t& y) const;
+	std::int32_t GetMousePositionX() const;
+	std::int32_t GetMousePositionY() const;
 
 	bool ShouldClose() const override;
 
@@ -56,6 +67,15 @@ private:
 	inline static bool s_isRegister = false;
 
 	EventCallbackFn m_eventCallback;
+
+	// INPUT
+	struct InputState {
+		std::bitset<1 << 16> KeypadState = { false };
+		std::bitset<1 << 8>  MouseState = { false };
+		std::int32_t MousePosX = 0;
+		std::int32_t MousePosY = 0;
+	};
+	InputState m_inputState;
 
 	// WM_CHAR
 	std::uint16_t m_highSurrogate = 0;
