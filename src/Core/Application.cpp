@@ -1,7 +1,7 @@
-#include "../../../WindowSystem/include/WindowSystem/Core/Window.h"
-#include "../../../WindowSystem/include/WindowSystem/Events/Event.h"
-#include "../../../WindowSystem/include/WindowSystem/Events/WindowEvent.h"
-#include "../../include/BaseApp/Core/Application.h"
+#include "WinDizel/Core/Window.h"
+#include "WinDizel/Events/Event.h"
+#include "WinDizel/Events/WindowEvent.h"
+#include "BaseApp/Core/Application.h"
 
 #ifdef _WIN32
 #include <windows.h>
