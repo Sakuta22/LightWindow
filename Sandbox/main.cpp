@@ -1,5 +1,5 @@
 #define IMPLEMENT_MAIN
-#include "../BaseApp/include/BaseApp/BaseApp.h"
+#include "BaseApp/BaseApp.h"
 #include <iostream>
 #include <string>
 

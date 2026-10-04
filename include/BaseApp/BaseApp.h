@@ -1,7 +1,7 @@
 #pragma once
 
 // WindowSystem
-#include "../../../WindowSystem/include/WindowSystem/WindowSystem.h"
+#include "WinDizel/WinDizel.h"
 
 // Core
 #include "Core/Application.h"
