@@ -132,7 +132,7 @@ bool MM(const ws::Event::MouseMovedEvent& e) {
 
 const app::ApplicationProps SetProperties() {
 	app::ApplicationProps appProps;
-	appProps.WinProps.Mode = ws::WindowMode::BorderlessFullscreen;
+	//appProps.WinProps.Mode = ws::WindowMode::BorderlessFullscreen;
 	//appProps.WinProps.PosX = -100;
 	//appProps.WinProps.PosY = -100;
 	//appProps.WinProps.Style = ws::Disable(appProps.WinProps.Style, ws::WindowStyle::CloseButton);
@@ -176,7 +176,7 @@ protected:
 		dispatcher.Dispatch<ws::Event::MouseScrolledEvent>(MouseScrolled);
 		dispatcher.Dispatch<ws::Event::MouseMovedEvent>(MM);
 
-		//dispatcher.Dispatch<ws::Event::WindowCloseEvent>(WindowClose);
+		dispatcher.Dispatch<ws::Event::WindowCloseEvent>(WindowClose);
 		dispatcher.Dispatch<ws::Event::WindowResizeEvent>(WindowResize);
 		dispatcher.Dispatch<ws::Event::WindowFocusEvent>(WindowFocus);
 		dispatcher.Dispatch<ws::Event::WindowLostFocusEvent>(WindowLostFocus);
