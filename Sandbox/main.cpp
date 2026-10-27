@@ -6,7 +6,6 @@
 namespace ws = WindowSystem;
 namespace app = BaseApp;
 
-
 bool KeyPressed(const ws::Event::KeyPressedEvent& e) {
 	std::cout << "[" << +e.GetKeyCode() << "|" << e.GetOriginalCode() << "] -> " 
 			  << ws::Input::KeypadCodeToString(e.GetKeyCode()) << "\n";
